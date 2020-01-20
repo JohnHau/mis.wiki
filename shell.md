@@ -1,6 +1,6 @@
 ### bash
 ```
-#blank
+tr -s " " < logfile #compress space
 ```
 
 
