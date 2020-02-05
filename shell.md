@@ -3,7 +3,95 @@
 tr -s " " < logfile #compress space
 ```
 
+tar
+c – Creates a new .tar archive file.
+v – Verbosely show the .tar file progress.
+f – File name type of the archive file.
+Create tar Archive File
+tar -cvf tecmint-14-09-12.tar /home/tecmint/
 
+Create tar.gz Archive File
+tar cvzf MyImages-14-09-12.tar.gz /home/MyImages
+OR
+tar cvzf MyImages-14-09-12.tgz /home/MyImages
+
+Create tar.bz2 Archive File
+tar cvfj Phpfiles-org.tar.bz2 /home/php
+OR
+tar cvfj Phpfiles-org.tar.tbz /home/php
+OR 
+tar cvfj Phpfiles-org.tar.tb2 /home/php
+
+Untar tar Archive File
+Untar files in Current Directory
+tar -xvf public_html-14-09-12.tar
+
+Untar files in specified Directory ##
+tar -xvf public_html-14-09-12.tar -C /home/public_html/videos/
+
+Uncompress tar.gz Archive File
+tar -xvf thumbnails-14-09-12.tar.gz
+
+Uncompress tar.bz2 Archive File
+tar -xvf videos-14-09-12.tar.bz2
+
+
+List Content of tar Archive File
+tar -tvf uploadprogress.tar
+
+List Content tar.gz Archive File
+tar -tvf staging.tecmint.com.tar.gz
+
+
+
+List Content tar.bz2 Archive File
+tar -tvf Phpfiles-org.tar.bz2
+
+
+Untar Single file from tar File
+tar -xvf cleanfiles.sh.tar cleanfiles.sh
+OR
+tar --extract --file=cleanfiles.sh.tar cleanfiles.sh
+
+Untar Single file from tar.bz2 File
+tar -jxvf Phpfiles-org.tar.bz2 home/php/index.php
+OR
+tar --extract --file=Phpfiles-org.tar.bz2 /home/php/index.php
+
+
+Untar Multiple files from tar, tar.gz and tar.bz2 File
+tar -xvf tecmint-14-09-12.tar "file 1" "file 2" 
+tar -zxvf MyImages-14-09-12.tar.gz "file 1" "file 2" 
+tar -jxvf Phpfiles-org.tar.bz2 "file 1" "file 2"
+
+Extract Group of Files using Wildcard
+tar -xvf Phpfiles-org.tar --wildcards '*.php'
+tar -zxvf Phpfiles-org.tar.gz --wildcards '*.php'
+tar -jxvf Phpfiles-org.tar.bz2 --wildcards '*.php'
+
+
+Add Files or Directories to tar Archive File
+tar -rvf tecmint-14-09-12.tar xyz.txt
+tar -rvf tecmint-14-09-12.tar php
+
+
+Add Files or Directories to tar.gz and tar.bz2 files
+tar -rvf MyImages-14-09-12.tar.gz xyz.txt
+tar -rvf Phpfiles-org.tar.bz2 xyz.txt
+
+How To Verify tar, tar.gz and tar.bz2 Archive File
+tar tvfW tecmint-14-09-12.tar
+
+
+Check the Size of the tar, tar.gz and tar.bz2 Archive File
+tar -czf - tecmint-14-09-12.tar | wc -c
+12820480
+
+tar -czf - MyImages-14-09-12.tar.gz | wc -c
+112640
+
+tar -czf - Phpfiles-org.tar.bz2 | wc -c
+20480
 
 ### sed
 ```
@@ -134,4 +222,27 @@ git fetch origin dev
 指定远程remote和FETCH_HEAD，并且只拉取该分支的提交;
 对比git pull
 与git pull相比git fetch相当于是从远程获取最新版本到本地，但不会自动merge。如果需要有选择的合并git fetch是更好的选择。效果相同时git pull将更为快捷;
+
+
+git reset --soft HEAD^
+git reset HEAD file
+git checkout -- file
+
+git checkout <another-branch> <path-to-file> [<one-more-file> ...]
+git status
+git commit -m "'Merge' specific file from '<another-branch>'"
+
+git-diff can show you the difference between two commits:
+git diff mybranch master -- myfile.cs
+Or, equivalently:
+git diff mybranch..master -- myfile.cs
+
+### VIM
+set syntax=on
+set nu
+set autoindent
+set smartindent
+set cindent
+set nofixeol
+
 
