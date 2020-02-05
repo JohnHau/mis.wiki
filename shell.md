@@ -3,6 +3,10 @@
 tr -s " " < logfile #compress space
 ```
 
+
+send udp data
+echo "hello world" > /dev/udp/127.0.0.1/8900
+
 tar
 c – Creates a new .tar archive file.
 v – Verbosely show the .tar file progress.
