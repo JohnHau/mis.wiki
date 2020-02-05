@@ -19,3 +19,37 @@ $ git pull origin next:master
 如果远程分支是与当前分支合并，则冒号后面的部分可以省略。
 
 $ git pull origin next
+
+git merge --no-ff branchname
+
+git push origin BEATS_i.MXRTsupport_SMB --force
+
+git diff BEATS_i.MXRTsupport_SMB_t01  test_bapi_smb_bak_t01  > ../mylog
+
+git diff --name-only BEATS_i.MXRTsupport_SMB_t01  test_bapi_smb_bak_t01  > ../mylog
+
+git diff remotes/origin/BEATS_i.MXRTsupport_SMB  BEATS_i.MXRTsupport_SMB_t01
+
+
+
+git branch
+git branch -r
+git branch -a
+git branch -av
+git remote -v
+
+git remote show origin
+
+git diff --name-only HEAD^ HEAD
+git diff HEAD^ HEAD
+
+git diff --cached
+git diff HEAD
+git diff
+
+git show  //???
+
+git reflog 
+
+git reset --hard 9e22c02
+
