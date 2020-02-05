@@ -53,3 +53,9 @@ git reflog
 
 git reset --hard 9e22c02
 
+git push origin test:haha #将本地test分支推送到远程haha分支
+git branch -a
+
+
+git pull <远程主机名> <远程分支名>:<本地分支名
+
