@@ -1,3 +1,83 @@
+### vim
+support chinese
+in .vimrc  setup below lines
+set fileencodings=utf-8,ucs-bom,gb18030,gbk,gb2312,cp936
+set termencoding=utf-8
+set encoding=utf-8
+
+**全选（高亮显示**）：按esc后，然后ggvG或者ggVG
+
+**全部复制：**按esc后，然后ggyG
+
+**全部删除：**按esc后，然后dG
+
+
+
+解析：
+
+**gg：**是让光标移到首行，在**vim**才有效，vi中无效 
+
+**v ：** 是进入Visual(可视）模式 
+
+**G ：**光标移到最后一行 
+
+**选**中内容以后就可以其他的操作了，比如： 
+**d**  删除**选**中内容 
+**y**  复制**选**中内容到0号寄存器 
+**"+y**  复制**选**中内容到＋寄存器，也就是系统的剪贴板，供其他程序用 
+
+ci'、ci"、ci(、ci[、ci{、ci< - 分别更改这些配对标点符号中的文本内容
+di'、di"、di(或dib、di[、di{或diB、di< - 分别删除这些配对标点符号中的文本内容
+yi'、yi"、yi(、yi[、yi{、yi< - 分别复制这些配对标点符号中的文本内容
+vi'、vi"、vi(、vi[、vi{、vi< - 分别选中这些配对标点符号中的文本内容
+
+比如要操作的文本如下：
+
+111"222"333
+
+将光标移到"222"的任何一个字符处输入命令 di" ,文本会变成： 111""333
+
+若输入命令 da" ,文本会变成： 111333
+
+**比如我要复制从第9行到第15行的数据，复制到第16行1、这个最好用，强烈推荐**
+：行号9 ，行号15 copy 行号16                                        将行号9到行号15的内容复制到行号16所在行的后面。
+：行号9 ，行号15 move 行号16                                       将行号9到行号15的文本内容移动到行号16所在行的后面。
+
+把光标移到第9行
+shift + v
+再把光标移到第15行
+ctrl + c
+再再把光标移到第16行
+p
+备注：
+查询行号，在不可编辑模式下输入：set number
+
+
+
+
+
+
+
+```
+va{ 选中{}中间内容，包括{}
+vi< 选中<>中间内容
+vi[ 选中[]中间内容
+vit 选中中间的内容
+vi” 选中”"中间内容
+vi’ 选中”中间的内容、
+vis 选中一个句子
+vib 选中一个block
+viw 选中一个单词
+vip 选中一个段落
+```
+
+用 v 命令进入的字符可视化模式（Characterwise visual mode)。文本选择是以字符为单位的。
+
+用 V 命令进入的行可视化模式（Linewise visual mode)。文本选择是以行为单位的。
+
+用 ctrl-V 进入的块可视化模式（Blockwise visual mode）。可以选择一个矩形内的文本。
+
+
 ### bash
 ```
 tr -s " " < logfile #compress space
@@ -312,7 +392,7 @@ static int make_periodic (unsigned int period, struct periodic_info *info)
 	info->timer_fd = fd;
 	if (fd == -1)
 		return fd;
-
+	
 	/* Make the timer periodic */
 	sec = period/1000000;
 	ns = (period - (sec * 1000000)) * 1000;
@@ -337,7 +417,7 @@ static void wait_period (struct periodic_info *info)
 		perror ("read timer");
 		return;
 	}
-
+	
 	/* "missed" should always be >= 1, but just to be sure, check it is not 0 anyway */
 	if (missed > 0)
 		info->wakeups_missed += (missed - 1);
@@ -375,13 +455,13 @@ static int make_periodic (int unsigned period, struct periodic_info *info)
 		return -1;
 	info->sig = next_sig;
 	next_sig++;
-
+	
 	info->wakeups_missed = 0;
-
+	
 	/* Create the signal mask that will be used in wait_period */
 	sigemptyset (&(info->alarm_sig));
 	sigaddset (&(info->alarm_sig), info->sig);
-
+	
 	/* Create a timer that will generate the signal we have chosen */
 	sigev.sigev_notify = SIGEV_SIGNAL;
 	sigev.sigev_signo = info->sig;
@@ -389,7 +469,7 @@ static int make_periodic (int unsigned period, struct periodic_info *info)
 	ret = timer_create (CLOCK_MONOTONIC, &sigev, &timer_id);
 	if (ret == -1)
 		return ret;
-
+	
 	/* Make the timer periodic */
 	sec = period/1000000;
 	ns = (period - (sec * 1000000)) * 1000;
@@ -444,7 +524,7 @@ static int make_periodic (unsigned int period, struct periodic_info *info)
 	sigemptyset (&(info->alarm_sig));
 	sigaddset (&(info->alarm_sig), SIGALRM);
 	pthread_sigmask (SIG_BLOCK, &(info->alarm_sig), NULL);
-
+	
 	/* Set the timer to go off after the first period and then
 	   repetitively */
 	value.it_value.tv_sec = period/1000000;
@@ -498,7 +578,7 @@ static int make_periodic (unsigned int period, struct periodic_info *info)
 	sigemptyset (&(info->alarm_sig));
 	sigaddset (&(info->alarm_sig), SIGALRM);
 	pthread_sigmask (SIG_BLOCK, &(info->alarm_sig), NULL);
-
+	
 	/* Set the timer to go off after the first period and then
 	   repetitively */
 #if 0
