@@ -292,6 +292,16 @@ git branch -m <oldbranch> <newbranch> //重命名本地分支
 
 ***git fetch 命令：***
 
+取回远程master分支的更新
+$git fetch origin master
+
+比较本地版本与上面拉取的更新
+$git diff HEAD FETCH_HEAD
+or
+$git diff master origin/master
+
+
+
 $ git fetch <远程主机名> //这个命令将某个远程主机的更新全部取回本地
 
 如果只想取回特定分支的更新，可以指定分支名：
