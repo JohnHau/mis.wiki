@@ -591,6 +591,10 @@ $ git branch -d client
 $ git branch -d server
 
 
+克隆该分支在本地，同样克隆后本地只有这一个分支
+git clone -b <指定分支名> <远程仓库地址>
+
+
 
 
 ### VIM
