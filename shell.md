@@ -369,6 +369,32 @@ git diff mybranch master -- myfile.cs
 Or, equivalently:
 git diff mybranch..master -- myfile.cs
 
+
+
+--- a/main.c
++++ b/main.c
+@@ -5,6 +5,5 @@
+ int main(int argc,char*argv[])
+ {
+   printf("hello world github\n");
+-  printf("from A\n");
+   return 0;
+ }
+
+***Check HEAD pointer***
+
+如果想看 HEAD 指向，可以通过 cat .git/HEAD 查看， 如果 HEAD 指向的是一个引用，还可以用 git symbolic-ref HEAD 查看它的指向。
+
+
+
+
+
+
+
+
+
+
+
 ### VIM
 set syntax=on
 set nu
