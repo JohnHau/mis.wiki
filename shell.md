@@ -540,7 +540,7 @@ git diff mybranch..master -- myfile.cs
 ***Check HEAD pointer***
 
 如果想看 HEAD 指向，可以通过 cat .git/HEAD 查看， 如果 HEAD 指向的是一个引用，还可以用 git symbolic-ref HEAD 查看它的指向。
-
+如果想看 FETCH_HEAD 指向，可以通过 cat .git/FETCH_HEAD 查看
 
 
 
