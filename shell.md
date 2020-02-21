@@ -623,6 +623,24 @@ git checkout 的用法
 　　git checkout origin <文件名>
 
 
+Git - checkout远程分支
+拉取远程分支，并创建本地分支
+
+    正确checkout操作
+git checkout -b dev（本地分支名） origin/dev（远程分支名）
+
+fatal: Cannot update paths and switch to branch ‘mq_bug_20180524’ at the same time.
+Did you intend to checkout ‘origin/mq_bug_20180524’ which can not be resolved as commit?
+然后我们执行命令：
+git branch -a
+里边并不包含远程都’origin/mq_bug_20180524分支。
+远程仓库明明有’origin/mq_bug_20180524分支，可是为什么告诉没有呢？
+原来这条命令并没有每一次都从远程更新仓库信息，这样子做是为了效率，我们可以手动更新一下：
+git fetch origin
+
+然后我们在git branch -a
+发现了我们的远程分支，然后我们在做新建一个分支：
+git checkout -b mq_bug_20180524  origin/mq_bug_20180524
 
 
 
