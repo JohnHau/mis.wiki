@@ -446,9 +446,46 @@ git branch --set-upstream-to=origin/<branch> master
 
 
 
+在远程分支的基础上建立develop分支，并且让develop分支追踪origin/develop远程分支。
+git checkout -b develop origin/develop
+
+将branch-name分支追踪远程分支origin/branch-name
+git branch --set-upstream branch-name origin/branch-name
+
+设置当前分支跟踪远程分支origin/serverfix
+git branch -u origin/serverfix
 
 
 
+查看本地分支和远程分支的跟踪关系
+git branch -vv
+
+比如输入
+$ git branch -vv
+  develop   08775f9 [origin/develop] develop
+  feature_1 b41865d [origin/feature_1] feature_1
+* master    1399706 [my_github/master] init commit
+
+develop分支跟踪origin/develop
+feature_1分支跟踪origin/feature_1
+master跟踪了my_github/master，且当前分支为master分支
+
+那么假如我此时想要将master的改变推送到origin服务器的master分支上：
+$ git checkout master//切换到master分支
+...
+$ git branch -u origin/master//将当前分支跟踪origin/master
+Branch 'master' set up to track remote branch 'master' from 'origin'.
+
+
+之后就可以执行git add和git commit了
+现在再查看一下本地和远程的分支关系：
+
+$ git branch -vv
+  develop   08775f9 [origin/develop] develop
+  feature_1 b41865d [origin/feature_1] feature_1
+* master    1399706 [origin/master] init commit
+
+master已经跟踪了origin/master了
 
 
 
