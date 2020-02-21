@@ -242,7 +242,7 @@ git push origin:<branchname>  //删除后推送至服务器
 git branch -m <oldbranch> <newbranch> //重命名本地分支
 
 
-git fetch 命令：
+***git fetch 命令：***
 
 $ git fetch <远程主机名> //这个命令将某个远程主机的更新全部取回本地
 
