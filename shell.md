@@ -326,6 +326,47 @@ diff options
 
 
 ### git
+
+.gitignore
+*.o
+project/Objects/
+project/Listings/
+
+git rm -r --cached .
+
+常用匹配示例
+bin/: 忽略当前路径下的bin文件夹，该文件夹下的所有内容都会被忽略，不忽略 bin 文件
+
+/bin: 忽略根目录下的bin文件
+
+/*.c: 忽略 cat.c，不忽略 build/cat.c
+
+debug/*.obj: 忽略 debug/io.obj，不忽略 debug/common/io.obj 和 tools/debug/io.obj
+
+**/foo: 忽略/foo, a/foo, a/b/foo等
+
+a/**/b: 忽略a/b, a/x/b, a/x/y/b等
+
+!/bin/run.sh: 不忽略 bin 目录下的 run.sh 文件
+
+*.log: 忽略所有 .log 文件
+
+config.php: 忽略当前路径的 config.php 文件
+
+.gitignore规则不生效
+
+.gitignore只能忽略那些原来没有被track的文件，如果某些文件已经被纳入了版本管理中，则修改.gitignore是无效的。
+
+解决方法就是先把本地缓存删除（改变成未track状态），然后再提交:
+
+git rm -r --cached .
+
+git add .
+
+git commit -m 'update .gitignore'
+
+
+
 git pull命令的作用是，取回远程主机某个分支的更新，再与本地的指定分支合并。它的完整格式稍稍有点复杂。
 
 $ git pull <远程主机名> <远程分支名>:<本地分支名>
