@@ -78,7 +78,9 @@ vip 选中一个段落
 用 ctrl-V 进入的块可视化模式（Blockwise visual mode）。可以选择一个矩形内的文本。
 
 ### cmake
+
 project(Demo1) \#表示项目名称是Demo1
+
 add_executable(Demo main.c) \# 将名为 main.c 的源文件编译成一个名称为 Demo 的可执行文件
 
 
