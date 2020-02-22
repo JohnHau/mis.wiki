@@ -143,6 +143,11 @@ add_library (MathFunctions ${DIR_LIB_SRCS})
 ```
 tr -s " " < logfile #compress space
 ```
+批量改文件名
+
+for file in `ls *.jpg`;do mv $file `echo $file|sed 's/_finished//g'`;done;
+
+
 
 
 send udp data
