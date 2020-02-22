@@ -92,10 +92,10 @@ aux_source_directory(<dir> <variable>)
 
 使用命令 target_link_libraries 指明可执行文件 main 需要连接一个名为 MathFunctions 的链接库 
 
-# 查找当前目录下的所有源文件
-# 并将名称保存到 DIR_LIB_SRCS 变量
+\# 查找当前目录下的所有源文件
+\# 并将名称保存到 DIR_LIB_SRCS 变量
 aux_source_directory(. DIR_LIB_SRCS)
-# 生成链接库
+\# 生成链接库
 add_library (MathFunctions ${DIR_LIB_SRCS})
 在该文件中使用命令 add_library 将 src 目录中的源文件编译为静态链接库
 
