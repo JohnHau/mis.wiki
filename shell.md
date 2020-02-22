@@ -81,7 +81,7 @@ vip 选中一个段落
 
 project(Demo1) #表示项目名称是Demo1
 
-add_executable(Demo main.c) \# 将名为 main.c 的源文件编译成一个名称为 Demo 的可执行文件
+add_executable(Demo main.c) # 将名为 main.c 的源文件编译成一个名称为 Demo 的可执行文件
 
 
 
