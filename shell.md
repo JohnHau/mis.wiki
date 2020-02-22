@@ -82,9 +82,9 @@ vip 选中一个段落
 project(Demo1) #表示项目名称是Demo1
 
 add_executable(Demo main.c) # 将名为 main.c 的源文件编译成一个名称为 Demo 的可执行文件
-
-
-
+add_executable(Demo main.c MathFunctions.c) # 将名为 main.c MathFunctions.c 的源文件编译成一个名称为 Demo 的可执行文件
+如果源文件很多，把所有源文件的名字都加进去将是一件烦人的工作。更省事的方法是使用 aux_source_directory 命令，该命令会查找指定目录下的所有源文件，然后将结果存进指定变量名。其语法如下：
+aux_source_directory(<dir> <variable>)
 
 
 
