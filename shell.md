@@ -140,6 +140,15 @@ add_library (MathFunctions ${DIR_LIB_SRCS})
 
 
 ### bash
+
+***print ascii***
+
+$printf %d \'a
+
+$printf "%d"  \'a
+
+$printf %x \'a
+
 ```
 tr -s " " < logfile #compress space
 ```
