@@ -151,6 +151,15 @@ $printf %x \'a
 
 $printf %x "'a"
 
+
+$printf %x  117
+75
+$printf "\x75\n"
+u
+
+
+
+
 ```
 tr -s " " < logfile #compress space
 ```
