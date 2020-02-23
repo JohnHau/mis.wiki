@@ -149,6 +149,8 @@ $printf "%d"  \'a
 
 $printf %x \'a
 
+$printf %x "'a"
+
 ```
 tr -s " " < logfile #compress space
 ```
