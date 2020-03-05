@@ -141,6 +141,13 @@ add_library (MathFunctions ${DIR_LIB_SRCS})
 
 ### bash
 
+统计空行
+
+$cat file.log | grep '^\s*$' | wc -l
+
+$cat file.log | grep "^\s*$" | wc -l
+
+
 ***print ascii***
 
 $printf %d \'a
