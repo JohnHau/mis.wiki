@@ -141,6 +141,12 @@ add_library (MathFunctions ${DIR_LIB_SRCS})
 
 ### bash
 
+send udp data from command line
+
+echo “hello world!” > /dev/udp/192.168.1.27/8080
+
+
+
 显示不可见字符
 
 在Linux中，cat -A file可以把文件中的所有可见的和不可见的字符都显示出来，在Vim中，如何将不可见字符也显示出来呢？
