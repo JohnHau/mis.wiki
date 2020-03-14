@@ -386,6 +386,99 @@ diff options
 ### git
 
 
+git reset revert 回退回滚取消提交返回上一版本
+
+
+
+总有一天你会遇到下面的问题.
+
+(1)改完代码匆忙提交,上线发现有问题,怎么办? 赶紧回滚.
+
+(2)改完代码测试也没有问题,但是上线发现你的修改影响了之前运行正常的代码报错,必须回滚.
+
+
+这些开发中很常见的问题,所以git的取消提交,回退甚至返回上一版本都是特别重要的.
+
+大致分为下面2种情况:
+
+
+1.没有push
+
+这种情况发生在你的本地代码仓库,可能你add ,commit 以后发现代码有点问题,准备取消提交,用到下面命令
+
+reset
+git reset [--soft | --mixed | --hard
+
+
+上面常见三种类型
+
+
+--mixed
+
+会保留源码,只是将git commit和index 信息回退到了某个版本.
+
+git reset 默认是 --mixed 模式 
+git reset --mixed  等价于  git reset
+
+
+--soft
+
+保留源码,只回退到commit 信息到某个版本.不涉及index的回退,如果还需要提交,直接commit即可.
+
+
+--hard
+
+源码也会回退到某个版本,commit和index 都回回退到某个版本.(注意,这种方式是改变本地代码仓库源码)
+
+当然有人在push代码以后,也使用 reset --hard <commit...> 回退代码到某个版本之前,但是这样会有一个问题,你线上的代码没有变,线上commit,index都没有变,当你把本地代码修改完提交的时候你会发现权是冲突.....
+
+所以,这种情况你要使用下面的方式
+
+
+
+2.已经push
+
+对于已经把代码push到线上仓库,你回退本地代码其实也想同时回退线上代码,回滚到某个指定的版本,线上,线下代码保持一致.你要用到下面的命令
+
+
+revert
+
+git revert用于反转提交,执行evert命令时要求工作树必须是干净的.
+
+git revert用一个新提交来消除一个历史提交所做的任何修改.
+
+revert 之后你的本地代码会回滚到指定的历史版本,这时你再 git push 既可以把线上的代码更新.(这里不会像reset造成冲突的问题)
+
+
+revert 使用,需要先找到你想回滚版本唯一的commit标识代码,可以用 git log 或者在adgit搭建的web环境历史提交记录里查看.
+
+git revert c011eb3c20ba6fb38cc94fe5a8dda366a3990c61
+
+通常,前几位即可
+
+git revert c011eb3
+
+
+git revert是用一次新的commit来回滚之前的commit，git reset是直接删除指定的commit
+
+看似达到的效果是一样的,其实完全不同.
+
+第一:
+
+上面我们说的如果你已经push到线上代码库, reset 删除指定commit以后,你git push可能导致一大堆冲突.但是revert 并不会.
+
+第二:
+
+如果在日后现有分支和历史分支需要合并的时候,reset 恢复部分的代码依然会出现在历史分支里.但是revert 方向提交的commit 并不会出现在历史分支里.
+
+第三:
+
+reset 是在正常的commit历史中,删除了指定的commit,这时 HEAD 是向后移动了,而 revert 是在正常的commit历史中再commit一次,只不过是反向提交,他的 HEAD 是一直向前的.
+
+
+
+
+
 git stash命令可用于临时保存和回复修改，可跨分支。
 
 注：在未add之前才能执行stash！！！！
@@ -1213,3 +1306,804 @@ int main(int argc,char*argv[])
 
 
 }
+
+
+### encrypt&decrypt
+
+X.509证书DN详解
+
+X.509使用DN（Distinct Name）来唯一标识一个实体，其功能类似我们平常使用的ID，不过不同的是，DN不再是类似 123456 这样得数字标识，而是采用多个字段来标识一个实体，例如”CN=老所,C=CN”，这样做的好处在于方便匹配到诸如LDAP一样的目录服务中。那么，DN的字段是否可以随意增加呢？比如我能否在”CN=老所,O=测试公司”这样一个DN上再增加一个ID属性，变成”CN=老所,O=测试公司,ID=123456″呢？
+
+ 
+
+动手测试。首先采用微软的 XEnroll 组件来进行测试。XEnroll 是微软平台下的 ActiveX 控件，提供证书的加入服务，比如创建 PKCS#10 证书请求。我们可以用 Javascript 来调用这个 ActiveX 控件：
+
+var sOID = '';
+var sDN = 'CN="老所",O="测试公司",ID="123456"';
+alert(sDN);
+var sPKCS10 = oXEnroll.createPKCS10(sDN, sOID);
+其中，createPKCS10 函数接受两个参数，第一个是字符串类型的DN，第二个是用以标识该证书请求的用途的OID，这里，我们不在乎该证书的用途，所以就设为空好了。通过 IE 运行该段代码后，我得到了 object Error，看来，不能这样简单地添加DN字段。
+
+于是开始搜索关于 X.509 DN 的信息。原来，X.509 证书里的 DN 属性，都是一些基于 ASN1 编码的对象，也就是说，对于我们熟知的 CN 属性，或者说 commonName 属性，程序是无法从证书里获得的，证书里是不会写诸如 CN=xxx 这样的信息的。所有字段都被表示为该字段类型的 OID 。OID 则是 ASN1 对象的统一表示方法，这种方法采用树状结构，由国际组织统一管理。一个公司如果要增加一个字段类型，并希望被广泛采用，它必须像管理 OID 的组织提出申请，就像我们常用的域名申请一样。
+
+在 www.oid-info.com 这个网站，我们可以查询所有注册过的 OID 信息。这个网站提供两种方式的查询：按树状结构展开各级 OID，或者直接填写诸如”2.3.4″这样的 OID 来进行查询。
+
+假如我们展开 2.5.4 这层 OID，我们就会发现很多我们常用的 DN 字段：
+
+2.5.4.3 - commonName
+2.5.4.4 - surname
+2.5.4.13 - description
+2.5.4.10 - organizationName
+……
+既然如此，那我们就采用 OID 形式来添加属性类型吧，比如我使用 OID=2.5.4.888，这是一个未被注册的 OID，可以用来测试：
+
+var sOID = '';
+var sDN = 'CN="老所",O="测试公司",2.5.4.888="123456"';
+alert(sDN);
+var sPKCS10 = oXEnroll.createPKCS10(sDN, sOID);
+运行该脚步，成功了，我们从机器里的证书申请库里找到该证书申请，查看其属性：
+
+可以看出，虽然用 OID 添加属性成功了，但这个 OID 并不能被翻译成方便我们阅读的形式，就像我们只能使用 IP 而无法使用域名一样。要让该证书显示 ID= 而不是 2.5.4.888=，我们必须要：
+
+向标准组织注册 2.5.4.888 为 ID;
+通知微软，修改其 Windows 程序，将该 OID 翻译为 ID
+显然，这非常不现实，呵呵。
+
+接下来，我们再用 openssl 来测试一下。我选用的是 pyOpenSSL，一个 openssl 的 Python 包装库：
+
+>>> from OpenSSL import crypto
+>>> req = crypto.X509Req()
+>>> subject = req.get_subject()
+>>> setattr(subject, 'CN', 'soloman')
+>>> setattr(subject, 'ID', '123456')
+Traceback (most recent call last):
+File "", line 1, in 
+AttributeError: No such attribute
+>>>
+看来，pyOpenSSL也只认识 CN，不认识 ID。查询了一下 pyopenssl 的源代码：
+
+static int
+crypto_X509Name_setattr(crypto_X509NameObj *self, char *name, PyObject *value)
+{
+int nid;
+int result;
+char *buffer;
+if ((nid = OBJ_txt2nid(name)) == NID_undef)
+{
+PyErr_SetString(PyExc_AttributeError, "No such attribute");
+return -1;
+}
+......
+可以看出，pyOpenSSL 在设置 DN 的时候，首先调用 openssl 的 OBJ_txt2nid()函数来将方便我们记忆的对象名字翻译成 OID, 然后再翻译成 openssl 程序里自己的 NID。
+
+那么继续查询 openssl 的源代码，在 objects.h 文件里我们找到了所有 DN 字段的定义：
+
+......
+#define SN_commonName            "CN"
+#define LN_commonName            "commonName"
+#define NID_commonName            13
+#define OBJ_commonName            OBJ_X509,3L
+#define SN_countryName            "C"
+#define LN_countryName            "countryName"
+#define NID_countryName            14
+#define OBJ_countryName            OBJ_X509,6L
+#define SN_localityName            "L"
+#define LN_localityName            "localityName"
+#define NID_localityName        15
+#define OBJ_localityName        OBJ_X509,7L
+......
+这里，openssl 为每个常用的 DN 属性定义了4个内容：SN, LN, NID, OBJ。其中 SN 表示 Short Name, LN 表示 Long Name，都是一个 OID 方便我们阅读的名称的两个形式，而 OBJ 则定义了其 OID 信息。
+
+在 openssl/crypto/asn1/a_strnid.c 这个文件里，绑定了 openssl 能够支持并翻译的 DN 字段：
+
+static ASN1_STRING_TABLE tbl_standard[] = {
+{NID_commonName,        1, ub_common_name, DIRSTRING_TYPE, 0},
+{NID_countryName,        2, 2, B_ASN1_PRINTABLESTRING, STABLE_NO_MASK},
+{NID_localityName,        1, ub_locality_name, DIRSTRING_TYPE, 0},
+{NID_stateOrProvinceName,    1, ub_state_name, DIRSTRING_TYPE, 0},
+{NID_organizationName,        1, ub_organization_name, DIRSTRING_TYPE, 0},
+{NID_organizationalUnitName,    1, ub_organization_unit_name, DIRSTRING_TYPE, 0},
+{NID_pkcs9_emailAddress,    1, ub_email_address, B_ASN1_IA5STRING, STABLE_NO_MASK},
+{NID_pkcs9_unstructuredName,    1, -1, PKCS9STRING_TYPE, 0},
+{NID_pkcs9_challengePassword,    1, -1, PKCS9STRING_TYPE, 0},
+{NID_pkcs9_unstructuredAddress,    1, -1, DIRSTRING_TYPE, 0},
+{NID_givenName,            1, ub_name, DIRSTRING_TYPE, 0},
+{NID_surname,            1, ub_name, DIRSTRING_TYPE, 0},
+{NID_initials,            1, ub_name, DIRSTRING_TYPE, 0},
+{NID_serialNumber,        1, ub_serial_number, B_ASN1_PRINTABLESTRING, STABLE_NO_MASK},
+{NID_friendlyName,        -1, -1, B_ASN1_BMPSTRING, STABLE_NO_MASK},
+{NID_name,            1, ub_name, DIRSTRING_TYPE, 0},
+{NID_dnQualifier,        -1, -1, B_ASN1_PRINTABLESTRING, STABLE_NO_MASK},
+{NID_domainComponent,        1, -1, B_ASN1_IA5STRING, STABLE_NO_MASK},
+{NID_ms_csp_name,        -1, -1, B_ASN1_BMPSTRING, STABLE_NO_MASK}
+};
+可以看出，如果要让我们的基于 openssl 的程序支持一个我们自定义的属性，我们得修改 openssl 源代码，添加我们的新字段的”名称-OID” 绑定（可以只有Long Name），然后重新编译 openssl 和我们的程序，使其能使用新的属性。
+
+我们回过头来想想，为什么标准化组织没有为我们提供一个类似 ID 这样的属性呢？这是因为，DN本来就是作为 ID 来使用的，它把一些属性绑定起来，来标识一个实体，如果再有一个通用的 ID 属性，逻辑上就冲突了。当然针对具体的应用，你可以注册一个特殊的 ID 属性，比如 openID ，但这需要实力雄厚的公司来进行注册和推广。
+
+然而实际应用中，当我们想将证书系统与某个特别的应用中的某个 ID 进行绑定，而又不具备向国际组织进行 OID 注册和推广的能力时，我们完全可以利用现有的属性来进行实现，比如，针对这个需求，我可以设计出两个方案：
+
+方案一：CN=老所@123456
+方案二：CN=123456, surname=老, givenName=所
+方案三：CN=123456, name=老所
+方案四：CN=老所, description=123456
+方案一，通过一定的方式，将用户的姓名和ID组合到CN里，然后在应用中解析出ID，这个方法不是很便于用户书写，用户在填写证书申请资料的时候必须注意符合该规范。
+
+方案二与三的概念就是用CN来记录ID，毕竟，Common Name 嘛，随你如何定义。而用户的姓名由 surname + givenName 或者 name 来指定。该方法通过了 openssl 测试：
+
+>>> req = crypto.X509Req()
+>>> subject = req.get_subject()
+>>> setattr(subject, 'surname', 'Lao')
+>>> setattr(subject, 'givenName', 'Suo')
+>>> setattr(subject, 'name', 'Lao Suo')
+但是，XEnroll 仿佛不支持 surname + givenName 或者 name 属性，其文档上说明是支持 X.500 规范，而不是 X.509 规范。
+
+方案四，则利用了 description 属性来记录和具体应用相关的讯息，比如我们的 ID，该方法通过了 openssll 的测试：
+
+>>> req = crypto.X509Req()
+>>> subject = req.get_subject()
+>>> setattr(subject, 'CN', 'Lao Suo')
+>>> setattr(subject, 'description', '123456')
+和 XEnroll 的测试：
+
+深入理解加密、解密、数字签名（签名证书、加密证书）的组成和数字证书
+
+随着电子商务的迅速发展，信息安全已成为焦点问题之一，尤其是网上支付和网络银行对信息安全的要求显得更为突出。为了能在因特网上开展安全的电子商务活动，公开密钥基础设施（ PKI, Public Key Infrastructure ）逐步在国内外得到广泛应用。我们是否真的需要 PKI ， PKI 究竟有什么用？下面通过一个案例一步步地来剖析这个问题 : 甲想将一份合同文件通过 Internet 发给远在国外的乙，此合同文件对双方非常重要，不能有丝毫差错，而且此文件绝对不能被其他人得知其内容。如何才能实现这个合同的安全发送？ 
+问题 1: 最自然的想法是，甲必须对文件加密才能保证不被其他人查看其内容，那么 , 到底应该用什么加密技术，才能使合同传送既安全又快速呢 ? 
+    可以采用一些成熟的对称加密算法 , 如 DES 、 3DES 、 RC5 等对文件加密。对称加密采用了对称密码编码技术，它的特点是文件加密和解密使用相同的密钥，即加密密钥也可以用做解密密钥，这种方法在密码学中叫做对称加密算法，
+
+
+问题 2: 如果黑客截获此文件，是否用同一算法就可以解密此文件呢 ? 
+    不可以 , 因为加密和解密均需要两个组件 : 加密算法和对称密钥 , 加密算法需要用一个对称密钥来解密 , 黑客并不知道此密钥。
+
+ 
+问题 3: 既然黑客不知密钥，那么乙怎样才能安全地得到其密钥呢？用电话通知，若电话被窃听，通过 Internet 发此密钥给乙，可能被黑客截获，怎么办 ? 
+    方法是用非对称密钥算法加密对称密钥后进行传送。与对称加密算法不同，非对称加密算法需要两个密钥：公开密钥（ Public Key ）和私有密钥（ Private Key ）。公开密钥与私有密钥是一对，如果用公开密钥对数据进行加密，只有用对应的私有密钥才能解密；如果用私有密钥对数据进行加密，只有用对应的公开密钥才能解密。因为加密和解密使用的是两个不同的密钥，所以这种算法叫做非对称加密算法 ( 公 / 私钥可由专门软件生成 ) 。甲乙双方各有一对公 / 私钥，公钥可在 Internet 上传送，私钥自己保存。这样甲就可以用乙的公钥加密问题 1 中提到的对称加密算法中的对称密钥。即使黑客截获到此密钥，也会因为黑客不知乙的私钥，而解不开对称密钥，因此也解不开密文，只有乙才能解开密文。
+
+
+问题 4 ：既然甲可以用乙的公钥加密其对称密钥，为什么不直接用乙的公钥加密其文件呢？这样不仅简单，而且省去了用对称加密算法加密文件的步骤？ 
+    不可以这么做。因为非对称密码算法有两个缺点 : 加密速度慢 , 比对称加密算法慢 10 ～ 100 倍 , 因此只可用其加密小数据 ( 如对称密钥 ) ，另外加密后会导致得到的密文变长。因此一般采用对称加密算法加密其文件 , 然后用非对称算法加密对称算法所用到的对称密钥。
+
+
+问题 5 ： 如果黑客截获到密文，同样也截获到用公钥加密的对称密钥，由于黑客无乙的私钥，因此他解不开对称密钥，但如果他用对称加密算法加密一份假文件 , 并用乙的公钥加密一份假文件的对称密钥，并发给乙，乙会以为收到的是甲发送的文件，会用其私钥解密假文件 , 并很高兴地阅读其内容，但却不知已经被替换。换句话说，乙并不知道这不是甲发给他的，怎么办 ? 
+    答案是用数字签名证明其身份。数字签名是通过散列算法 , 如 MD5 、 SHA-1 等算法从大块的数据中提取一个摘要。而从这个摘要中不能通过散列算法恢复出任何一点原文，即得到的摘要不会透露出任何最初明文的信息，但如果原信息受到任何改动，得到的摘要却肯定会有所不同。因此甲可以对文件进行散列算法得到摘要，并用自己的私钥加密 ( 因为非对称算法可逆，即用私钥可解开公钥加密的文件，反之亦然 ) ，这样即使黑客截获也无用。因为黑客不会从摘要内获得任何信息，但乙却不一样，他可用甲的公钥解密，得到其摘要 ( 如果用甲的公钥能够解开此摘要，说明此摘要肯定是甲发的，因为只有甲的公钥才能解开用甲的私钥加密的信息 , 而甲的私钥只有甲自己知道 ) ，并对收到的文件 ( 解密后的合同文件 ) 也进行同样的散列算法，通过比较其摘要是否一样 , 就可得知此文件是否被篡改过  ( 因为若摘要相同，则肯定信息未被改动，这是散列算法的特点 ) 。这样不仅解决了证明发送人身份的问题，同时还解决了文件是否被篡改问题。
+
+
+问题 6 ： 通过对称加密算法加密其文件，再通过非对称算法加密其对称密钥 , 又通过散列算法证明其发送者身份和其信息的正确性，这样是否就万无一失了 ? 
+    回答是否定的。问题在于乙并不能肯定他所用的所谓甲的公钥一定是甲的 , 解决办法是用数字证书来绑定公钥和公钥所属人。 
+    数字证书是一个经证书授权中心数字签名的包含公开密钥拥有者信息以及公开密钥的文件 , 是网络通信中标识通信各方身份信息的一系列数据，它提供了一种在 Internet 上验证身份的方式，其作用类似于司机的驾驶执照或日常生活中的身份证，人们可以在交往中用它来识别对方的身份。 
+    最简单的证书包含一个公开密钥、名称以及证书授权中心的数字签名。一般情况下证书中还包括密钥的有效时间、发证机关 ( 证书授权中心 ) 名称、该证书的序列号等信息。它是由一个权威机构—— CA 机构，又称为证书授权 (Certificate Authority) 中心发放的。 CA 机构作为电子商务交易中受信任的第三方，承担公钥体系中公钥的合法性检验的责任。 CA 中心为每个使用公开密钥的用户发放一个数字证书，数字证书的作用是证明证书中列出的用户合法拥有证书中列出的公开密钥。 CA 机构的数字签名使得攻击者不能伪造和篡改证书， CA 是 PKI 的核心，负责管理 PKI 结构下的所有用户（包括各种应用程序）的证书，把用户的公钥和用户的其他信息捆绑在一起，在网上验证用户的身份。 
+    因为数字证书是公开的，就像公开的电话簿一样，在实践中，发送者（即甲）会将一份自己的数字证书的拷贝连同密文、摘要等放在一起发送给接收者（即乙），而乙则通过验证证书上权威机构的签名来检查此证书的有效性（只需用那个可信的权威机构的公钥来验证该证书上的签名就可以了），如果证书检查一切正常，那么就可以相信包含在该证书中的公钥的确属于列在证书中的那个人（即甲）。
+
+ 
+问题 7 ： 至此似乎很安全了。但仍存在安全漏洞，例如：甲虽将合同文件发给乙 , 但甲拒不承认在签名所显示的那一时刻签署过此文件 ( 数字签名就相当于书面合同的文字签名 ) ，并将此过错归咎于电脑，进而不履行合同，怎么办 ? 
+    解决办法是采用可信的时钟服务 ( 由权威机构提供 ) ，即由可信的时间源和文件的签名者对文件进行联合签名。在书面合同中，文件签署的日期和签名一样均是十分重要的防止文件被伪造和篡改的关键性内容 ( 例如合同中一般规定在文件签署之日起生效 ) 。在电子文件中，由于用户桌面时间很容易改变 ( 不准确或可人为改变 ) ，由该时间产生的时间戳不可信赖，因此需要一个第三方来提供时间戳服务（数字时间戳服务（ DTS ）是网上安全服务项目，由专门的机构提供）。此服务能提供电子文件发表时间的安全保护。 
+    时间戳产生的过程为 : 用户首先将需要加时间戳的文件用哈希编码加密形成摘要，然后将该摘要发送到 DTS ， DTS 在加入了收到文件摘要的日期和时间信息后再对该文件加密（数字签名），然后送回用户。因此时间戳 (time-stamp) 是一个经加密后形成的凭证文档，它包括三个部分：需加时间戳的文件的摘要， DTS 收到文件的日期和时间， DTS 的数字签名。由于可信的时间源和文件的签名者对文件进行了联合签名 , 进而阻止了文档签名的那一方 ( 即甲方 ) 在时间上欺诈的可能性 , 因此具有不可否认性。
+
+
+问题 8: 有了数字证书将公 / 私钥和身份绑定 , 又有权威机构提供时钟服务使其具有不可否认性 , 是不是就万无一失了 ? 不 , 仍然有问题。乙还是不能证明对方就是甲，因为完全有可能是别人盗用了甲的私钥 ( 如别人趁甲不在使用甲的电脑 ), 然后以甲的身份来和乙传送信息 , 这怎么解决呢 ? 
+    解决办法是使用强口令、认证令牌、智能卡和生物特征等技术对使用私钥的用户进行认证，以确定其是私钥的合法使用者。 
+    解决这个问题之前我们先来看看目前实现的基于 PKI 的认证通常是如何工作的。以浏览器或者其他登记申请证书的应用程序为例说明，在第一次生成密钥的时候会创建一个密钥存储，浏览器用户会被提示输入一个口令，该口令将被用于构造保护该密钥存储所需的加密密钥。如果密钥存储只有脆弱的口令保护或根本没有口令保护，那么任何一个能够访问该电脑浏览器的用户都可以访问那些私钥和证书。在这种场景下 , 又怎么可能信任用 PKI 创建的身份呢 ? 正因为如此，一个强有力的 PKI 系统必须建立在对私钥拥有者进行强认证的基础之上，现在主要的认证技术有：强口令、认证令牌、智能卡和生物特征（如指纹，眼膜等认证）。 
+    以认证令牌举例 : 假设用户的私钥被保存在后台服务器的加密容器里，要访问私钥，用户必须先使用认证令牌认证（如用户输入账户名、令牌上显示的通行码和 PIN 等），如果认证成功，该用户的加密容器就下载到用户系统并解密。 
+通过以上问题的解决，就基本满足了安全发送文件的需求。下面总结一下这个过程 , 对甲而言整个发送过程如下 : 
+1. 创建对称密钥 ( 相应软件生成，并且是一次性的 ) ，用其加密合同，并用乙的公钥打包对称密钥。 
+2. 创建数字签名，对合同进行散列算法 ( 如 MD5 算法 ) 并产生原始摘要，甲用自己的私钥加密该摘要 ( 公 / 私钥既可自己创建也可由 CA 提供 ) 。 
+3. 最后 , 甲将加密后的合同、打包后的密钥、加密后的摘要 , 以及甲的数字证书 ( 由权威机构 CA 签发 ) 一起发给乙。 
+而乙接收加密文件后，需要完成以下动作 : 
+1. 接收后，用乙的私钥解密得到对称密钥 , 并用对称密钥解开加密的合同 , 得到合同明文。 
+2. 通过甲的数字证书获得属于甲的公钥 , 并用其解开摘要 ( 称做摘要 1) 。 
+3. 对解密后的合同使用和发送者同样的散列算法来创建摘要 ( 称做摘要 2) 。 
+4. 比较摘要 1 和摘要 2, 若相同 , 则表示信息未被篡改 , 且来自于甲。 
+    甲乙传送信息过程看似并不复杂 , 但实际上它由许多基本成分组成 , 如 : 对称 / 非对称密钥密码技术、数字证书、数字签名、证书发放机构（ CA ）、公开密钥的安全策略等 , 这其中最重要、最复杂的是证书发放机构（ CA ）的构建。
+在此强调下证书和签名：
+    证书实际对于非对称加密算法（公钥加密）来说的，一般证书包括公钥、姓名、数字签名三个部分。证书好比身份证，证书机构（ca）就好比是公安局，职责就是负责管理用户的证书也就是身份证。比如我的公钥是FrankKey,姓名是Frank Xu Lei。公安局可以给我登记，但是怎么保证我和别的Frank XuLei区别开呢，于是公安局（证书机构）就使用我的名字和密钥做了个组合，再使用一种哈希算法，得出一串值，来标识我的唯一性，这个值就是我的身份证号码，也就是证书里的数字签名（消息摘要），同时为了不能让黑客仿造数字证书，数字证书的发行者用自己的私钥对数字签名进行加密，这样，使用该数字证书的网络交易实体就可以用证书发行者的公钥进行解密验证。（即：数字签名的目的是证明自己的身份的确是真实的自己而非其他人，所以需要用自己的私钥进行加密，让使用者用公钥进行解密验证，从而从技术上杜绝了伪造自己的黑客。）
+    假设一个朋友给我写信，他就可以到公安局（证书机构）来查找我的身份证（证书）。上面包括我的个人信息，可以保证这个公钥就是我的。然后他把新建进行加密，邮寄给我。别人即使拆开我的信件，因为没有密钥进行解密，所以无法阅读我的信件内容。这样就保证了信息安全。
+    所以说加密不一定要证书，取决于你数据安全具体的需求。一般大型的电子商务网站都有自己特定的证书。证书管理的机构比较有名的就是VeriSign（可以 说是互联网上的身份证管理局）。企业可以申请注册，它会给申请者生成特定的签名。我们自己的企业内部应用如果需要的话，可以在企业局域网内部建立企业私有的证书服务器，来产生和管理证书。其实X.509是由国际电信联盟（ITU-T）制定的一种定义证书格式和分布的国际标准(相当于制作身份证的规范)。为了提供公用网络用户目录信息服务，并规定了实体鉴别过程中广泛适用的证书语法和数据接口， X.509 称之为证书，或者说是身份证的一种形式，类似与我们现在的二代身份证，也是身份证的一种，根据特定的标准制作出来的。另外证书使用的时候还有有效期的限制，和我们的身份证的10年有效期一样。证书也可以设置有效期。
+ 
+附：1.U盾的工作原理介绍
+一、什么是U盾
+     U盾，即工行2003年推出并获得国家专利的客户证书USBkey，是工行为您提供的办理网上银行业务的高级别安全工具。它外形酷似U盘，像一面盾牌，时刻保护着您的网上银行资金安全。
+从技术角度看，U盾是用于网上银行电子签名和数字认证的工具，它内置微型智能卡处理器，采用1024位非对称密钥算法对网上数据进行加密、解密和数字签名，确保网上交易的保密性、真实性、完整性和不可否认性
+二、工作原理
+    U盾又作移动数字证书，它存放着你个人的数字证书，并不可读取。同样，银行也记录着你的数字证书。
+当你尝试进行网上交易时，银行会向你发送由时间字串，地址字串，交易信息字串，防重放攻击字串组合在一起进行加密后得到的字串A，你的U盾将跟据你的个人证书对字串A进行不可逆运算得到字串B，并将字串B发送给银行，银行端也同时进行该不可逆运算，如果银行运算结果和你的运算结果一致便认为你合法，交易便可以完成，如果不一致便认为你不合法，交易便会失败。(理论上，不同的字串A不会得出相同的字串B，即一个字串A对应一个唯一的字串B;但是字串B和字串A无法得出你的数字证书，而且U盾具有不可读取性，所以任何人都无法获行你的数字证书。并且银行每次都会发不同的防重放字串(随机字串)和时间字串，所以当一次交易完成后，刚发出的B字串便不再有效。综上所述，理论上U盾是绝对安全的****注意是理论上发生伪造概率大约为2的80次方分之一，但是如果有像变形金刚中的那种DNAbasecomputer的话。
+参考文献：http://blog.chinaunix.net/uid-23637692-id-3057988.html（介绍了PKI体系和常见证书）
+
+2.推荐一本书籍，可以系统性学习： 《信息安全原理与实践》
+
+ 
+
+
+详解公钥、私钥、数字证书的概念
+加密和认证
+　　首先我们需要区分加密和认证这两个基本概念。
+　 　加密是将数据资料加密，使得非法用户即使取得加密过的资料，也无法获取正确的资料内容，所以数据加密可以保护数据，防止监听攻击。其重点在于数据的安全性。身份认证是用来判断某个身份的真实性，确认身份后，系统才可以依不同的身份给予不同的权限。其重点在于用户的真实性。两者的侧重点是不同的。
+
+ 
+公钥和私钥
+      公钥和私钥就是俗称的不对称加密方式，是从以前的对称加密（使用用户名与密码）方式的提高。
+
+      在现代密码体制中加密和解密是采用不同的密钥（公开密钥），也就是非对称密钥密码系统，每个通信方均需要两个密钥，即公钥和私钥，这两把密钥可以互为加解密。公钥是公开的，不需要保密，而私钥是由个人自己持有，并且必须妥善保管和注意保密。
+
+　　公钥私钥的原则：
+
+一个公钥对应一个私钥。
+密钥对中，让大家都知道的是公钥，不告诉大家，只有自己知道的，是私钥。
+如果用其中一个密钥加密数据，则只有对应的那个密钥才可以解密。
+如果用其中一个密钥可以进行解密数据，则该数据必然是对应的那个密钥进行的加密。
+      用电子邮件的方式说明一下原理。
+      使用公钥与私钥的目的就是实现安全的电子邮件，必须实现如下目的：
+      1. 我发送给你的内容必须加密，在邮件的传输过程中不能被别人看到。
+      2. 必须保证是我发送的邮件，不是别人冒充我的。
+      要达到这样的目标必须发送邮件的两人都有公钥和私钥。
+      公钥，就是给大家用的，你可以通过电子邮件发布，可以通过网站让别人下载，公钥其实是用来加密/验章用的。私钥，就是自己的，必须非常小心保存，最好加上 密码，私钥是用来解密/签章，首先就Key的所有权来说，私钥只有个人拥有。公钥与私钥的作用是：用公钥加密的内容只能用私钥解密，用私钥加密的内容只能 用公钥解密。
+      比如说，我要给你发送一个加密的邮件。首先，我必须拥有你的公钥，你也必须拥有我的公钥。
+      首先，我用你的公钥给这个邮件加密，这样就保证这个邮件不被别人看到，而且保证这个邮件在传送过程中没有被修改。你收到邮件后，用你的私钥就可以解密，就能看到内容。
+      其次我用我的私钥给这个邮件加密，发送到你手里后，你可以用我的公钥解密。因为私钥只有我手里有，这样就保证了这个邮件是我发送的。
+
+ 
+
+      非对称密钥密码的主要应用就是公钥加密和公钥认证，而公钥加密的过程和公钥认证的过程是不一样的，下面我就详细讲解一下两者的区别。
+
+ 
+
+基于公开密钥的加密过程
+
+    比如有两个用户Alice和Bob，Alice想把一段明文通过双钥加密的技术发送给Bob，Bob有一对公钥和私钥，那么加密解密的过程如下：
+
+Bob将他的公开密钥传送给Alice。
+Alice用Bob的公开密钥加密她的消息，然后传送给Bob。
+Bob用他的私人密钥解密Alice的消息。
+　Alice使用Bob的公钥进行加密，Bob用自己的私钥进行解密。
+
+ 
+
+基于公开密钥的认证过程
+
+　　身份认证和加密就不同了，主要用来鉴别用户的真伪。这里我们只要能够鉴别一个用户的私钥是正确的，就可以鉴别这个用户的真伪。
+
+　　还是Alice和Bob这两个用户，Alice想让Bob知道自己是真实的Alice，而不是假冒的，因此Alice只要使用公钥密码学对文件 签名发送给Bob，Bob使用Alice的公钥对文件进行解密，如果可以解密成功，则证明Alice的私钥是正确的，因而就完成了对Alice的身份鉴 别。整个身份认证的过程如下：
+
+Alice用她的私人密钥对文件加密，从而对文件签名。
+Alice将签名的文件传送给Bob。
+Bob用Alice的公钥解密文件，从而验证签名。
+　Alice使用自己的私钥加密，Bob用Alice的公钥进行解密。
+
+ 
+
+根证书
+
+       根证书是CA认证中心给自己颁发的证书,是信任链的起始点。安装根证书意味着对这个CA认证中心的信任。
+
+ 
+
+总结
+
+ 
+
+      根据非对称密码学的原理，每个证书持有人都有一对公钥和私钥，这两把密钥可以互为加解密。公钥是公开的，不需要保密，而私钥是由证书持有人自己持有，并且必须妥善保管和注意保密。
+
+      数字证书则是由证书认证机构（CA）对证书申请者真实身份验证之后，用CA的根证书对申请人的一些基本信息以及申请人的公钥进行签名（相当于加盖发证书机构的公章）后形成的一个数字文件。CA完成签发证书后，会将证书发布在CA的证书库（目录服务器）中，任何人都可以查询和下载，因此数字证书和公钥一样是公开的。　　
+
+      可以这样说，数字证书就是经过CA认证过的公钥，而私钥一般情况都是由证书持有者在自己本地生成的，由证书持有者自己负责保管。具体使用时，签名操作是发 送方用私钥进行签名，接受方用发送方证书来验证签名；加密操作则是用接受方的证书进行加密，接受方用自己的私钥进行解密。
+   
+   
+   
+   
+   
+   
+   
+   签名证书VS加密证书
+   从证书的用途来看，数字证书可以分为：
+ 签名证书：主要用于对用户信息进行签名，以保证信息的不可否认性。
+ 加密证书：主要用于对用户传送信息进行加密，以保证信息的真实性和完整性。
+ 
+什么是加密证书和签名证书？ 
+       
+    数字证书可分为签名证书和加密证书。
+
+    签名证书主要用于对用户信息进行签名，以保证信息的有效性和不可否认性；
+
+    加密证书主要用于对用户传送信息进行加密,以保证信息的保密性和完整性。
+
+    每个证书都包含一对密钥即签名公钥和签名私钥，加密公钥和加密私钥，将签名证书和加密证书的公钥公布于外。
+
+    签名时，用签名证书的私钥进行签名，其他用户可以利用公布于外网的签名公钥对签名进行验证。
+
+    加密时，用户B利用用户A公布于外网的加密公钥对信息进行加密传送给用户A，用户A利用自己的加密私钥对加密后的信
+
+    息进行解密得到完整的明文信息。
+ 
+=================================================================
+ 
+数字证书格式-摘要
+ 版本 ：该证书使用的是哪种版本的X.509标准
+ 序列号：本项是CA分配给每一个证书的唯一的数字型编号，证书序列号的长度在不同的
+  CA系统中是可配置的。
+ 签名算法：本项用来指定颁发机构CA签发证书时使用的签名算法
+ 颁发者：issuer 本项标识了颁发该证书的机构DN
+ 有效期：validity 本项是证书的有效期和终止日期
+ 主题：subject 证书拥有者的唯一是别名，这个字段必须是非空的。
+     有效的DN(Distinct Name)标识：
+       c          country code (一般是c=cn)
+       o          organization(组织)
+       ou        organizational unit name(组织单位名)
+       cn        common name (普通名)
+       e          email (邮件地址)
+       l           locality name (地址)
+       st         state, or province name (国家或省份名)
+       dc        domain Component (领域)
+       uid      user id (用户标识符)
+       t          title (标题)
+       sn        device serial number name
+ 公钥 public key: 本项用来标识公钥，公钥算法和公钥长度。
+ 微缩图算法：和证书本身没多大关系，就是哈希算法，通常用MD5或SHA1.
+ 微缩图:是指对整个证书进行hash运算之后生成的一段数据，就是对证书的哈希摘要。
+   数字证书中主题(Subject)中字段的含义
+一般的数字证书产品的主题通常含有如下字段：
+公用名称 (Common Name) 简称：CN 字段，对于 SSL 证书，一般为网站域名或IP地址；而对于代码签名证书则为申请单位名称；而对于客户端证书则为证书申请者的姓名； 
+单位名称 (Organization Name) ：简称：O 字段，对于 SSL 证书，一般为网站域名；而对于代码签名证书则为申请单位名称；而对于客户端单位证书则为证书申请者所在单位名称； 
+证书申请单位所在地： 
+所在城市 (Locality) 简称：L 字段 
+所在省份 (State/Provice) 简称：S 字段 
+所在国家 (Country) 简称：C 字段，只能是国家字母缩写，如中国：CN 
+其他一些字段：
+电子邮件 (Email) 简称：E 字段 
+多个姓名字段 简称：G 字段 
+介绍：Description 字段 
+电话号码：Phone 字段，格式要求 + 国家区号 城市区号 电话号码，如： +86 732 88888888 
+地址：STREET  字段 
+邮政编码：PostalCode 字段 
+显示其他内容 简称：OU 字段
+
+ 
+
+
+
+ SM2国密算法证书解析
+ 一、数字证书的组成
+
+1）证书数据结构
+
+数字证书使用ASN.1编码，证书文件以二进制或Base64格式存放，数据格式使用TLV（Tag Length Value）形式，T代表类型标识符，L是长度值标识符，V代表值编码。数字证书中的每一项都有个对应的类型T。一个数字证书就是一个大的TLV序列，然后V又由多个TLV组合而成。
+
+SM2证书数据和RSA算法证书一样，包含证书版本、序列号、颁发者、使用者主体信息、使用者公钥、有效期、证书扩展项等，只不过SM2证书的公钥算法是使用ECC算法的Oid标识（1.2.840.10045.2.1），然后公钥参数使用SM2国密算法的Oid标识（1.2.156.10197.1.301）。
+
+2）签名算法
+
+SM2证书配套的签名算法是基于SM3的SM2签名算法，算法Oid标识为1.2.156.10197.1.501，另外SM2国密算法还定义基于SHA_1、SHA_256的签名，以及使用SM3算法的RSA的签名，只不过签名算法Oid标识不一样。
+
+3）签名数据
+
+SM2的签名数据由2个BigInteger大数组成，再使用Der编码存放签名数据。证书的签名数据由根证书私钥进行签名，使用根证书公钥验证，顶级根证书使用自己的证书公钥验证。
+
+二、数字证书的对象标识符
+
+数字证书的每项都有对象标识Oid，SM2数字证书的主要区别就是公钥算法、公钥参数、签名算法标识不一样，其余的都是X509里标准项。数字证书常见得对象标识有如下：
+
+对象标识符 名称 OID
+rsaEncryption RSA算法标识 1.2.840.113549.1.1.1
+sha1withRSAEncryption SHA1的RSA签名 1.2.840.113549.1.1.5
+ECC ECC算法标识 1.2.840.10045.2.1
+SM2 SM2算法标识 1.2.156.10197.1.301
+SM3WithSM2 SM3的SM2签名 1.2.156.10197.1.501
+sha1withSM2 SHA1的SM2签名 1.2.156.10197.1.502
+sha256withSM2 SHA256的SM2签名 1.2.156.10197.1.503
+sm3withRSAEncryption SM3的RSA签名 1.2.156.10197.1.504
+commonName 主体名 2.5.4.3
+emailAddress 邮箱 1.2.840.113549.1.9.1
+cRLDistributionPoints CRL分发点 2.5.29.31
+extKeyUsage 扩展密钥用法 2.5.29.37
+subjectAltName 使用者备用名称 2.5.29.17
+CP 证书策略 2.5.29.32
+clientAuth 客户端认证 1.3.6.1.5.5.7.3.2
+三、数字证书的解析
+
+数字证书的解析主要是根据ASN.1语法和对象标识符来获取值，然后再是证书的有效期、颁发机构根证书、CRL吊销状态和使用目的等验证。RSA证书是标准算法大部分平台都可以解析，而SM2国密算法证书的解析就不是那么通用的。在Windows的一些较高版本打开SM2证书会显示“验证信任关系时，系统层上出现了一个错误”，这是因为Windows还不支持SM2算法证书验证，不能识别SM2签名的算法标识，因此需要自行验证SM2证书的签名数据，可基于BouncyCastle开源加密库来实现SM2验证签名，详细参见我的国密算法SM2证书制作。
+
+免费SSL证书
+
+
+
+SSL证书，用于加密HTTP协议，也就是HTTPS。随着淘宝、百度等网站纷纷实现全站Https加密访问，搜索引擎对于Https更加友好，加上互联网上越来越多的人重视隐私安全，站长们给网站添加SSL证书似乎成为了一种趋势。
+
+给自己的网站添加SSL证书其实并不复杂，但是关键一点就是首先要拥有一个SSL证书。由于SSL证书价格不菲，很多个人站长会选择放弃使用Https。但是，自从开源、免费的Let's Encrypt证书出现后，我觉得SSL也是我们草根站长可以玩的了。
+
+SSL 证书级别
+
+分为三种类型，域名型SSL证书（DV SSL）、企业型SSL证书（OVSSL）、增强型SSL证书（EVSSL）
+
+ 1. 域名型 SSL 证书（DV SSL - Domain Validation SSL）
+
+即证书颁布机构只对域名的所有者进行在线检查，通常是验证域名下某个指定文件的内容，或者验证与域名相关的某条 TXT 记录；
+
+比如访问 [http|https]://www.mimvp.com/.../test.txt，文件内容： 2016082xxxxxmimvpcom2016
+
+或添加一条 TXT 记录：www.mimvp.com –> TXT –> 20170xxxxxmimvpcom2066
+
+ 
+
+    企业型 SSL 证书（OV SSL - Organization Validation SSL）
+
+是要购买者提交组织机构资料和单位授权信等在官方注册的凭证，
+
+证书颁发机构在签发 SSL 证书前，不仅仅要检验域名所有权，
+
+还必须对这些资料的真实合法性进行多方查验，只有通过验证的才能颁发 SSL 证书。
+
+ 
+
+    增强型 SSL 证书（EV SSL - Extended Validation SSL）
+
+与其他 SSL 证书一样，都是基于 SSL/TLS 安全协议，
+
+但是验证流程更加具体详细，验证步骤更多，
+
+这样一来证书所绑定的网站就更加的可靠、可信。
+
+它跟普通 SSL 证书的区别也是明显的，安全浏览器的地址栏变绿，
+
+如果是不受信的 SSL 证书则拒绝显示，如果是钓鱼网站，地址栏则会变成红色，以警示用户。
+
+ 
+
+ 
+
+当前可供大家免费使用的SSL证书：
+
+一、Let's Encrypt （推荐）
+
+网址：www.mianfeissl.com/
+
+1、Let's Encrypt是国外一个公共的免费SSL项目，由 Linux 基金会托管，它的来头不小，由Mozilla、思科、Akamai、IdenTrust和EFF等组织发起，目的就是向网站自动签发和管理免费证书，以便加速互联网由HTTP过渡到HTTPS。
+
+2、Let's Encrypt安装部署简单、方便，目前Cpanel、Oneinstack等面板都已经集成了Let's Encrypt一键申请安装，网上也有不少的利用Let's Encrypt开源的特性制作的在线免费SSL证书申请网站，总之Let's Encrypt得到大家的认可。
+
+3、最后选择Let's Encrypt，一方面是Let’s Encrypt SSL已经被Firefox、Chrome、IE等浏览器所支持，另一方面，Let’s Encrypt SSL证书下载和安装已经是傻瓜式的简单了。
+
+ 
+
+二、StartSSL
+
+网址：www.startcomca.com
+
+1、StartSSL是StartCom公司旗下的SSL证书，应该算是免费SSL证书中的“鼻祖”，最早提供完全免费的SSL证书并且被各大浏览器所支持的恐怕就只有StartSSL证书了。任何个人都可以从StartSSL中申请到免费一年的SSL证书。
+
+2、首次申请StartSSL免费SSL证书是免费一年，但是你可以在第二年继续续期。之前StartSSL管理SSL证书只有本地浏览器安装数字证书一种，所以一旦本地的数字证书丢失的话就无法获取到自己之前申请的证书了，不过现在已经增加了邮箱登录了。
+
+3、如果你有看新闻，也许已经知道了“Mozilla正式提议将停止信任 WoSign 和 StartCom 签发的新证书”，使用有风险，不推荐。
+
+ 
+
+三、COMODO PositiveSSL
+
+网址：www.sslchaoshi.com/ssl/brand/5
+
+1、COMODO官网只有免费90天的SSL证书试用申请，这个COMODO PositiveSSL证书来自UK2公司，VPS.net等就是UK2公司旗下的产品。目前获取UK2提供的免费COMODO PositiveSSL不需要额外的操作，只需要你将域名的IP地址解析到指定的IP即可。
+
+ 
+
+四、CloudFlare SSL
+
+网址：www.cloudflare.com/ssl/
+
+1、CloudFlare提供的免费SSL证书是UniversalSSL，即通用SSL，用户无需向证书发放机构申请和配置证书就可以使用的SSL证书，CloudFlare向所有用户(包括免费用户)提供SSL加密功能。
+
+2、不过Universal SSL的服务对免费用户有限制，CloudFlare只支持扩展支持Server Name Indication(SNI)协议的现代浏览器，这意味着它不支持IE6及之前版本、运行Android 2.2或更旧版本的Android浏览器。
+
+ 
+
+五、腾讯云DV SSL 证书（推荐）
+
+网址：cloud.tencent.com/product/ssl
+
+腾讯云DV SSL 域名型证书由赛门铁克提供自动审核认证，快速签发，
+
+支持自动 CSR 生成、域名身份 DNS 自动验证，一步提交申请，审核签发流程全自动。
+
+可以一键部署到腾讯云资源，轻松获得数据安全。
+
+可以下载证书，用于其它云商，例如用于阿里云
+
+可以多次申请，每次一个二级域名，如有多个域名可申请多次
+
+ 
+
+六、阿里云DV SSL证书（推荐）
+
+网址：common-buy.aliyun.com/?commodityCode=cas
+
+赛门铁克是 SSL/TLS 证书的领先提供商，为全球一百多万台网络服务器提供安全防护。
+
+选择赛门铁克后，证书颁发机构 (CA) 将妥善保护您的网站和信誉，让您安枕无忧。
+
+免费数字证书，最多保护一个明细子域名，不支持通配符，一个阿云帐户最多签发20张免费证书
+
+保护一个明细域名，例如:mimvp.com，proxy.mimvp.com，blog.mimvp.com，各个明细子域名都算一个域名，
+
+如果每一个明细域名，都需要配置SSL，则需要分别申请多个免费的SSL证书
+
+ 
+
+七、360网站卫士、百度云加速免费SSL、又拍云、七牛云
+
+百度云：console.bce.baidu.com/cas/（有免费，不支持导出，只可用于百度云产品）
+
+七牛云：SSL证书服务（有免费，需登录查看）
+
+又拍云：SSL证书申购（有免费，需登录查看）
+
+360网站卫士、百度云加速与Symantec等合作推出了免费的SSL证书，其实类似于上面的腾讯云DV SSL 证书，
+
+只不过360网站卫士如果要使用SSL证书必须得实名认证，而且还得使用他们家的CDN。
+
+而百度云加速，只能使用百度云服务器才可以申请免费SSL证书。
+
+ 
+
+八、AlphaSSL
+
+网址：www.alphassl.com
+
+AlphaSSL 是国外一个网站，背景不详，只是从今年四月份开始陆续有朋友告诉我这个网站提供了免费AlphaSSL证书申请，部落自己试了一下发现申请容易，但是成功率并不是100%。
+
+ 
+
+便宜SSL证书的有很多家：
+
+Namecheap：Cheap SSL Certificates from $7.95/yr • Namecheap.com
+
+ssls：SSL Certificates. Buy Cheap SSL Certs from $4.99/yr
+
+cheapssl：Cheap SSL Certificates. Buy or Renew Cheapest SSL at $4.80
+
+Gogetssl：www.gogetssl.com/domain-validation/comodo-positive-ssl/
+
+Starfieldtech：www.starfieldtech.com/
+
+ 
+
+ 
+
+小结
+
+1、几年前使用SSL证书的网站，仅限于一些电子商务类的网站，但是现在各大搜索引擎、各类行业网站都纷纷上马了Https，而SSL证书价格也是越来越低，免费的SSL证书也越来越多了，可供大家的选择也是越来越多了，全站和全网使用SSL HTTPS已经是大势所趋了。
+
+2、上面介绍的八大免费SSL证书，要说最让人放心的当属Let's Encrypt、COMODO PositiveSSL，腾讯云和阿里云的DV SSL证书，效果可以参考米扑科技的多个产品网站，覆盖了全部使用场景。其它免费SSL证书，建议大家谨慎使用，对于一些重要的网站还是建议你直接购买SSL证书。
+
+
+ROOT证书、CA证书和使用CA签发的X.509证书
+
+简介
+日常开发中，我们程序员不怎么会接触证书相关的问题，对信息安全领域相关的内容知之甚少。因为平时主要实现的业务很少要直接面向底层的通信，也就很少关注这证书这样的知识。在一般情况下，我们仅仅只是在使用一些高层的依赖中会引入证书、加密相关的依赖包，比如：
+
+<!-- https://mvnrepository.com/artifact/org.bouncycastle/bcprov-jdk15on -->
+<dependency>
+    <groupId>org.bouncycastle</groupId>
+    <artifactId>bcprov-jdk15on</artifactId>
+    <version>1.58</version>
+</dependency>
+然而， bouncy castle这样广泛使用证书密码项目(Github)并不是广受关注的明星项目，文档也就不怎么完备，甚至有点儿法语焉不详，不够系统完整。而且，这方面的内容包含了很多密码学方面专业名词，文档读起来就更晦涩难懂。可以参与bouncy castle的WIKI。我将大致的列举一下BC在证书方面的使用方法。
+
+概念
+ROOT证书、CA证书和使用CA证签发的X.509证书之间的联系，其实就是一个使用私钥签发（issue）的关系。使用ROOT证书的私钥签发CA证书，再使用CA证书签发其他的X.509证书，这样就形成了一条可以信的Path。在被签发的证书中含有使用签发者使用自己私钥加过密的签名（sign）、签名算法（比如Sha256WithHash）以及签名者的一些身份信息，这个我们可以在验证签名的过程中得过启发。
+
+从上面可以看出，我们可以把一个证书主要分为两类：自签名和Ca签名，并且我在上面提到的证书中只有ROOT的是自签名的。
+
+使用Bouncy Castle
+生成一个签名证书
+ROOT证书是用来签发和验证CA证书的，在整个可信证书链条中处于最上层的地位，它是一个自签名的证书。签名的作用是防止在不知道签名者私钥的情况下恶意篡改证书的内容，这是证书可信保证重要的步骤。如下代码是生成一个签名的证书：
+
+// must add BC Provider before use it in code
+Security.addProvider(new BouncyCastleProvider());
+
+// generate EC key pair
+ECGenParameterSpec ecGenSpec = new ECGenParameterSpec("prime192v1");
+KeyPairGenerator generator = KeyPairGenerator.getInstance("ECDSA", "BC");
+generator.initialize(ecGenSpec, new SecureRandom());
+KeyPair kp = generator.genKeyPair();
+
+Date startDate = new Date(System.currentTimeMillis() - 24 * 60 * 60 * 1000);
+Date endDate = new Date(System.currentTimeMillis() + 365 * 24 * 60 * 60 * 1000);
+
+// create x.509 certificate build
+X509v3CertificateBuilder v3CertGen = new JcaX509v3CertificateBuilder(
+  new X500Principal("CN=Test"),
+  BigInteger.valueOf(System.currentTimeMillis()),
+  startDate, endDate,
+  new X500Principal("CN=Test"),
+  kp.getPublic());
+
+// Content Signer
+ContentSigner signer = new JcaContentSignerBuilder("SHA256withECDSA")
+  .setProvider("BC").build(kp.getPrivate());
+
+// build x.509 certificate
+X509CertificateHolder holder = v3CertGen.build(signer);
+X509Certificate cert = new JcaX509CertificateConverter().getCertificate(holder);
+
+holder即我们生成的X.509证书，对于生成的证书我们可以使用org.bouncycastle.openssl.jcajce.JcaPEMWriter转化成字符串：
+
+// certificate to write to string
+X509CertificateHolder holder = ...;
+
+ByteArrayOutputStream bos = new ByteArrayOutputStream();
+JcaPEMWriter jcaPEMWriter = new JcaPEMWriter(new PrintWriter(bos));
+jcaPEMWriter.writeObject(holder);
+jcaPEMWriter.flush();
+
+System.out.printf(bos.toString());
+
+这个我们生成的证书的内容：
+
+-----BEGIN CERTIFICATE-----
+MIHwMIGmoAMCAQICBgFfoSV4vTAKBggqhkjOPQQDAjAPMQ0wCwYDVQQDEwRUZXN0
+MB4XDTE3MTEwODE0MTgyOFoXDTE3MTEyNjE0NTg1N1owDzENMAsGA1UEAxMEVGVz
+dDBJMBMGByqGSM49AgEGCCqGSM49AwEBAzIABLgAmZuZxd6IFZ7tJS8H0VY1Wify
+2i+YTIwF5cw0O7t1pcAh6dkF021bh+W0gk/rzzAKBggqhkjOPQQDAgM5ADA2AhkA
+6Vb1VWTQrwcrEr2+7eTkAcwiHJ+YqGFoAhkAxWvJu2L+8dQbXXa6bd48zvR0ifX8
+849E
+-----END CERTIFICATE-----
+验证证书的签名
+以下代码用于验证我们的签名是否合法。
+
+// public key from issuer, used to verify signature
+PublicKey publicKey = ...;
+
+ContentVerifierProvider contentVerifierProvider = new JcaContentVerifierProviderBuilder()
+  .setProvider("BC").build(publicKey);
+
+if (!certHolder.isSignatureValid(contentVerifierProvider)) {
+  System.err.println("signature invalid");
+} else {
+  System.out.printf("signature valid");
+}
+使用来自Oracle的证书支持
+oracle Java使用keystore来存储证书及其私钥，并提供一个命令行工具——keytool。
+
+//generate key pair with alias test
+keytool -genkeypair -alias test -keyalg EC -validity 365 -keypass password -keysize 571 -keystore ./test.jks  -storepass password
+
+//generate certificate with public key from keypair test
+keytool -certreq -alias test -sigalg SHA256WithECDSA -keypass password -keysize 571 -keystore ./test.jks  -storepass password
+
+//list jdk content
+keytool -list -rfc  -keystore ./test.jks
+加载Keystore文件
+使用java.security.KeyStore加载Keystore文件：
+
+KeyStore keyStore = KeyStore.getInstance("jks");
+        keyStore.load(new FileInputStream("C:\\...\\test.jks"), "password".toCharArray());
+        Certificate certificate = keyStore.getCertificate("test");
+1
+2
+3
+可以看到X.509的证书结构：
+
+[
+[
+  Version: V3
+  Subject: CN=yinkn, OU=ericsson, O=ericsson, L=GZ, ST=GD, C=CN
+  Signature Algorithm: SHA256withECDSA, OID = 1.2.840.10045.4.3.2
+
+  Key:  Sun EC public key, 571 bits
+  public x coord: 3002605725884979889022476092292003776673075892528685922593430921126421431956026876782257630852231195990030412442522229709626574940546289855595376742293701765308565676110538
+  public y coord: 3969672869627949486403678776244029006985355959068388562809699610619530481229193224794938137041924106460645494573259209667845661791858569871701054704389588094823968191257337
+  parameters: sect571k1 [NIST K-571] (1.3.132.0.38)
+  Validity: [From: Thu Nov 09 23:02:59 GMT+08:00 2017,
+               To: Fri Nov 09 23:02:59 GMT+08:00 2018]
+  Issuer: CN=yinkn, OU=ericsson, O=ericsson, L=GZ, ST=GD, C=CN
+  SerialNumber: [    1ae30239]
+
+Certificate Extensions: 1
+[1]: ObjectId: 2.5.29.14 Criticality=false
+SubjectKeyIdentifier [
+KeyIdentifier [
+0000: 02 50 11 0F 4C F1 C3 FA   FC BB 0F 19 5C 83 D6 36  .P..L.......\..6
+0010: 95 C3 E3 3E                                        ...>
+]
+]
+
+]
+  Algorithm: [SHA256withECDSA]
+  Signature:
+0000: 30 81 93 02 48 00 9B D1   92 9E 7B 95 FC 0E 11 19  0...H...........
+0010: 28 25 C2 C2 35 2E D5 B1   74 5C F4 EA A9 D8 71 95  (%..5...t\....q.
+0020: F1 72 BE 8B 53 A2 8D CA   AC 88 96 A5 86 B3 46 14  .r..S.........F.
+0030: 1B B1 8B A5 12 08 B7 7D   ED 23 BF 64 DD 46 E2 33  .........#.d.F.3
+0040: E0 6B C1 62 14 25 BE 5C   B9 AB 45 04 AD 02 47 6F  .k.b.%.\..E...Go
+0050: D0 B9 B2 9E A1 D3 D6 98   8A 56 16 38 6B BB 27 B1  .........V.8k.'.
+0060: 42 53 D7 27 95 2F 96 2E   E4 39 19 3D A3 54 54 8B  BS.'./...9.=.TT.
+0070: 71 DA 0E 91 54 5F 78 37   CA 03 58 4F 56 FD C1 BD  q...T_x7..XOV...
+0080: 43 9D 06 CF DF 6A B1 C6   4D 5C 0B 06 62 FF DF 8C  C....j..M\..b...
+0090: 33 0B A7 62 0A ED                                  3..b..
+
+]
+
+验证签名是否合法
+代码来自项目Californiumnn，类org.eclipse.californium.scandium.dtls.CertificateVerify：
+
+/**
+  * Tries to verify the client's signature contained in the CertificateVerify
+  * message.
+  * 
+  * @param clientPublicKey
+  *            the client's public key.
+  * @param handshakeMessages
+  *            the handshake messages exchanged so far.
+  * @throws HandshakeException if the signature could not be verified.
+  */
+public void verifySignature(PublicKey clientPublicKey, byte[] handshakeMessages) throws HandshakeException {
+  boolean verified = false;
+  try {
+    Signature signature = Signature.getInstance(signatureAndHashAlgorithm.jcaName());
+    signature.initVerify(clientPublicKey);
+
+    signature.update(handshakeMessages);
+
+    verified = signature.verify(signatureBytes);
+
+  } catch (SignatureException | InvalidKeyException | NoSuchAlgorithmException e) {
+    LOGGER.log(Level.SEVERE,"Could not verify the client's signature.", e);
+  }
+
+  if (!verified) {
+    String message = "The client's CertificateVerify message could not be verified.";
+    AlertMessage alert = new AlertMessage(AlertLevel.FATAL, AlertDescription.HANDSHAKE_FAILURE, getPeer());
+    throw new HandshakeException(message, alert);
+  }
+}
+验证Trust Chain
+/**
+  * Validates the X.509 certificate chain provided by the the peer as part of this message.
+  * 
+  * This method checks
+  * <ol>
+  * <li>that each certificate's issuer DN equals the subject DN of the next certiciate in the chain</li>
+  * <li>that each certificate is currently valid according to its validity period</li>
+  * <li>that the chain is rooted at a trusted CA</li>
+  * </ol>
+  * 
+  * @param certificate certificate to be verified 
+  * @param trustedCertificates the list of trusted root CAs
+  * 
+  * @throws HandshakeException if any of the checks fails
+  */
+public void verifyCertificate(X509Certificate certificate, X509Certificate[] trustedCertificates) throws HandshakeException {
+  CertificateFactory factory = CertificateFactory.getInstance("X.509");
+  CertPath certPath = factory.generateCertPath(Arrays.asList(certificate));
+
+  Set<TrustAnchor> trustAnchors = getTrustAnchors(trustedCertificates);
+
+  try {
+    PKIXParameters params = new PKIXParameters(trustAnchors);
+    // TODO: implement alternative means of revocation checking
+    params.setRevocationEnabled(false);
+
+    CertPathValidator validator = CertPathValidator.getInstance("PKIX");
+    validator.validate(certPath, params);
+
+  } catch (GeneralSecurityException e) {
+    if (LOGGER.isLoggable(Level.FINEST)) {
+      LOGGER.log(Level.FINEST, "Certificate validation failed", e);
+    } else if (LOGGER.isLoggable(Level.FINE)) {
+      LOGGER.log(Level.FINE, "Certificate validation failed due to {0}", e.getMessage());
+    }
+    AlertMessage alert = new AlertMessage(AlertLevel.FATAL, AlertDescription.BAD_CERTIFICATE, getPeer());
+    throw new HandshakeException("Certificate chain could not be validated", alert);
+  }
+}
+
+private static Set<TrustAnchor> getTrustAnchors(X509Certificate[] trustedCertificates) {
+  Set<TrustAnchor> result = new HashSet<>();
+  if (trustedCertificates != null) {
+    for (X509Certificate cert : trustedCertificates) {
+      result.add(new TrustAnchor((X509Certificate) cert, null));
+    }
+  }
+  return result;
+
+到现在为止，本文涉及的只是安全甚至证书领域的一鳞半爪，也只是一些简单的内容。要深刻理解这方面的内容，必须深入实际的应用。
+
+
+
