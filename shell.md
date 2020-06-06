@@ -1,8 +1,11 @@
 ### vim
 support chinese
 in .vimrc  setup below lines
+
 set fileencodings=utf-8,ucs-bom,gb18030,gbk,gb2312,cp936
+
 set termencoding=utf-8
+
 set encoding=utf-8
 
 **全选（高亮显示**）：按esc后，然后ggvG或者ggVG
@@ -22,13 +25,19 @@ set encoding=utf-8
 **G ：**光标移到最后一行 
 
 **选**中内容以后就可以其他的操作了，比如： 
+
 **d**  删除**选**中内容 
+
 **y**  复制**选**中内容到0号寄存器 
+
 **"+y**  复制**选**中内容到＋寄存器，也就是系统的剪贴板，供其他程序用 
 
 ci'、ci"、ci(、ci[、ci{、ci< - 分别更改这些配对标点符号中的文本内容
+
 di'、di"、di(或dib、di[、di{或diB、di< - 分别删除这些配对标点符号中的文本内容
+
 yi'、yi"、yi(、yi[、yi{、yi< - 分别复制这些配对标点符号中的文本内容
+
 vi'、vi"、vi(、vi[、vi{、vi< - 分别选中这些配对标点符号中的文本内容
 
 比如要操作的文本如下：
@@ -40,16 +49,25 @@ vi'、vi"、vi(、vi[、vi{、vi< - 分别选中这些配对标点符号中的�
 若输入命令 da" ,文本会变成： 111333
 
 **比如我要复制从第9行到第15行的数据，复制到第16行1、这个最好用，强烈推荐**
+
 ：行号9 ，行号15 copy 行号16                                        将行号9到行号15的内容复制到行号16所在行的后面。
+
 ：行号9 ，行号15 move 行号16                                       将行号9到行号15的文本内容移动到行号16所在行的后面。
 
 把光标移到第9行
+
 shift + v
+
 再把光标移到第15行
+
 ctrl + c
+
 再再把光标移到第16行
+
 p
+
 备注：
+
 查询行号，在不可编辑模式下输入：set number
 
 
@@ -60,14 +78,23 @@ p
 
 ```
 va{ 选中{}中间内容，包括{}
+
 vi< 选中<>中间内容
+
 vi[ 选中[]中间内容
+
 vit 选中中间的内容
+
 vi” 选中”"中间内容
+
 vi’ 选中”中间的内容、
+
 vis 选中一个句子
+
 vib 选中一个block
+
 viw 选中一个单词
+
 vip 选中一个段落
 ```
 
@@ -176,9 +203,6 @@ echo “hello world!” > /dev/udp/192.168.1.27/8080
 
 $cat file.log | grep '^\s*$' | wc -l
 
-$cat file.log | grep "^\s*$" | wc -l
-
-
 ***print ascii***
 
 $printf %d \'a
@@ -209,96 +233,139 @@ for file in `ls *.jpg`;do mv $file `echo $file|sed 's/_finished//g'`;done;
 
 
 send udp data
+
 echo "hello world" > /dev/udp/127.0.0.1/8900
 
 tar
+
 c – Creates a new .tar archive file.
+
 v – Verbosely show the .tar file progress.
+
 f – File name type of the archive file.
+
 Create tar Archive File
+
 tar -cvf tecmint-14-09-12.tar /home/tecmint/
 
 Create tar.gz Archive File
+
 tar cvzf MyImages-14-09-12.tar.gz /home/MyImages
+
 OR
+
 tar cvzf MyImages-14-09-12.tgz /home/MyImages
 
 Create tar.bz2 Archive File
+
 tar cvfj Phpfiles-org.tar.bz2 /home/php
+
 OR
+
 tar cvfj Phpfiles-org.tar.tbz /home/php
+
 OR 
+
 tar cvfj Phpfiles-org.tar.tb2 /home/php
 
 Untar tar Archive File
+
 Untar files in Current Directory
+
 tar -xvf public_html-14-09-12.tar
 
 Untar files in specified Directory ##
+
 tar -xvf public_html-14-09-12.tar -C /home/public_html/videos/
 
 Uncompress tar.gz Archive File
+
 tar -xvf thumbnails-14-09-12.tar.gz
 
 Uncompress tar.bz2 Archive File
+
 tar -xvf videos-14-09-12.tar.bz2
 
 
 List Content of tar Archive File
+
 tar -tvf uploadprogress.tar
 
 List Content tar.gz Archive File
+
 tar -tvf staging.tecmint.com.tar.gz
 
 
 
 List Content tar.bz2 Archive File
+
 tar -tvf Phpfiles-org.tar.bz2
 
 
 Untar Single file from tar File
+
 tar -xvf cleanfiles.sh.tar cleanfiles.sh
+
 OR
+
 tar --extract --file=cleanfiles.sh.tar cleanfiles.sh
 
 Untar Single file from tar.bz2 File
+
 tar -jxvf Phpfiles-org.tar.bz2 home/php/index.php
+
 OR
+
 tar --extract --file=Phpfiles-org.tar.bz2 /home/php/index.php
 
 
 Untar Multiple files from tar, tar.gz and tar.bz2 File
+
 tar -xvf tecmint-14-09-12.tar "file 1" "file 2" 
+
 tar -zxvf MyImages-14-09-12.tar.gz "file 1" "file 2" 
+
 tar -jxvf Phpfiles-org.tar.bz2 "file 1" "file 2"
 
 Extract Group of Files using Wildcard
+
 tar -xvf Phpfiles-org.tar --wildcards '*.php'
+
 tar -zxvf Phpfiles-org.tar.gz --wildcards '*.php'
+
 tar -jxvf Phpfiles-org.tar.bz2 --wildcards '*.php'
 
 
 Add Files or Directories to tar Archive File
+
 tar -rvf tecmint-14-09-12.tar xyz.txt
+
 tar -rvf tecmint-14-09-12.tar php
 
 
 Add Files or Directories to tar.gz and tar.bz2 files
+
 tar -rvf MyImages-14-09-12.tar.gz xyz.txt
+
 tar -rvf Phpfiles-org.tar.bz2 xyz.txt
 
 How To Verify tar, tar.gz and tar.bz2 Archive File
+
 tar tvfW tecmint-14-09-12.tar
 
 
 Check the Size of the tar, tar.gz and tar.bz2 Archive File
+
 tar -czf - tecmint-14-09-12.tar | wc -c
+
 12820480
 
 tar -czf - MyImages-14-09-12.tar.gz | wc -c
+
 112640
 
 tar -czf - Phpfiles-org.tar.bz2 | wc -c
+
 20480
 
 ### sed
