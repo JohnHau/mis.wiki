@@ -452,6 +452,27 @@ diff options
 
 ### git
 
+git设置本地分支跟踪远程分支的几种方法
+
+1. git  checkout -b brach-name origin/branch-name 
+
+2. git branch --set-upstream branch-name  origin/branch-name
+
+3.git branch -u origin/branch-name
+
+
+7.配置远程仓库  origin是远程仓库的别名 代替xxx.git的地址
+
+git remote add origin https://gitee.com/kingCould/HelloWord.git
+
+开始推送 
+
+git push <远程主机名> <本地分支名>:<远程分支名>
+
+git push origin master:master
+
+
+
 
 
 git跟踪远程分支，查看本地分支追踪和远程分支的关系
