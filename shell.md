@@ -176,7 +176,7 @@ echo “hello world!” > /dev/udp/192.168.1.27/8080
 
 sed 's/\s\s*/ /g'  m.log
 sed 's/[[:space:]][[:space:]]*/ /g'  m.log
-sed 's/  */ /g'  m.log
+
 
 显示不可见字符
 
