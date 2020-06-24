@@ -168,11 +168,15 @@ add_library (MathFunctions ${DIR_LIB_SRCS})
 
 ### bash
 
+
+
 send udp data from command line
 
 echo “hello world!” > /dev/udp/192.168.1.27/8080
 
-
+sed 's/\s\s*/ /g'  m.log
+sed 's/[[:space:]][[:space:]]*/ /g'  m.log
+sed 's/  */ /g'  m.log
 
 显示不可见字符
 
@@ -202,6 +206,9 @@ echo “hello world!” > /dev/udp/192.168.1.27/8080
 统计空行
 
 $cat file.log | grep '^\s*$' | wc -l
+
+
+
 
 ***print ascii***
 
