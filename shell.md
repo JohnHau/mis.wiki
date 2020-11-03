@@ -459,6 +459,15 @@ diff options
 
 ### git
 
+
+git create tag and push origin
+
+git tag -a v1.2 15027957951b64c
+
+git push origin v1.4
+
+
+
 git设置本地分支跟踪远程分支的几种方法
 
 1. git  checkout -b brach-name origin/branch-name 
