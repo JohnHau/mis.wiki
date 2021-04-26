@@ -17,3 +17,101 @@ Shared memory support
 Shared memory is needed by the MIT-SHM and XFree86-BigFont extensions, which may provide better performance for local applications which use large images or fonts and are written to use those extensions.
 
 In Cygwin, XSI shared memory is provided by the cygserver Windows service. To install cygserver run the cygserver-config script to install the service, and then reboot or use cygrunsrv -S cygserver to start the service.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+InstallingMeld
+After installing it http://sourceforge.net/projects/meld-installer/
+I had to tell git where it was:
+git config --global merge.tool meld
+git config --global diff.tool meld
+git config --global mergetool.meld.path “C:\Program Files (x86)\Meld\meld\meld.exe”
+And that seems to work. Both merging and diffing with “git difftool” or “git mergetool”
+
+From <https://gist.github.com/kjlubick/5a49a3ae5f39ae359997> 
+
+
+修改git config配置文件
+
+From <https://blog.csdn.net/themagickeyjianan/article/details/79683980> 
+
+1.增
+1.git config --global --add configName configValue
+
+解释:给指定的级别的指定config增加一个值
+
+示例:
+
+
+
+2.删
+git config  --global --unset configName   (只针对存在唯一值的情况)
+
+为了测试先增加一个
+
+
+
+删除这个唯一值,查看效果
+
+
+
+ 
+
+3.改
+git config --global configName configValue
+
+ 
+
+4.查
+git config --global configName
+
+查询指定级别下: 实际生效的配置值
+
+示例:
+
+
+
+ 
+
+ 
+
+常用的总结如下:
+例子：一个变量别人名字是liwenlong,我想改为自己的名字:
+
+//查
+git config --global --list
+ 
+git config --global user.name
+ 
+//增
+git config  --global --add user.name jianan
+ 
+//删
+git config  --global --unset user.name
+ 
+//改
+git config --global user.name jianan
+ 
+
+
+
+
+
+
+
+
+
+
