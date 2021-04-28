@@ -144,3 +144,42 @@ git bash .gitconfig
 	path = C:\\Program Files (x86)\\Meld\\Meld.exe
 
 
+
+
+
+
+
+
+
+The XSI IPC functions semctl, semget, semop, shmat, shmctl, shmdt, shmget, msgctl, msgget, msgrcv and msgsnd are only available when cygserver is running.
+
+so run the cygserver. It belongs to the Cygwin package
+
+$ cygcheck -l cygwin | grep server
+/etc/defaults/etc/cygserver.conf
+/usr/bin/cygserver-config
+/usr/sbin/cygserver.exe
+/usr/share/doc/Cygwin/cygserver.README
+Use cygserver-config to install the service.
+After you can verify and start the service with:
+
+$ cygrunsrv -Q cygserver
+Service             : cygserver
+Display name        : CYGWIN cygserver
+Current State       : Stopped
+Command             : /usr/sbin/cygserver
+
+$ cygrunsrv -S cygserver
+
+$ cygrunsrv -Q cygserver
+Service             : cygserver
+Display name        : CYGWIN cygserver
+Current State       : Running
+Controls Accepted   : Stop
+Command             : /usr/sbin/cygserver
+
+
+
+
+
+
