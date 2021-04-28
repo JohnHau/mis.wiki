@@ -151,7 +151,7 @@ git bash .gitconfig
 
 
 
-The XSI IPC functions semctl, semget, semop, shmat, shmctl, shmdt, shmget, msgctl, msgget, msgrcv and msgsnd are only available when cygserver is running.
+The XSI IPC functions semctl, semget, semop, shmat, shmctl, shmdt, shmget, msgctl, msgget, msgrcv and msgsnd are only available when cygserver is running.(run cygwin as admin)
 
 so run the cygserver. It belongs to the Cygwin package
 
@@ -180,6 +180,6 @@ Command             : /usr/sbin/cygserver
 
 
 
-
+Shutdown a running daemon and exit. Other methods are sending a SIGHUP to the Cygserver PID or, if running as service, calling `net stop cygserver' or `cygrunsrv -E cygserver'.
 
 
