@@ -160,3 +160,82 @@ cmp -l file1.bin file2.bin | gawk '{printf "%08X %02X %02X\n", $1, strtonum(0$2)
 
 Or do $1-1 to have the first printed offset start at 0.
 cmp -l file1.bin file2.bin | gawk '{printf "%08X %02X %02X\n", $1-1, strtonum(0$2), strtonum(0$3)}'
+Unfortunately, strtonum() is specific to GAWK, so for other versions of awk—e.g., mawk—you will need to use an octal-to-decimal conversion function. For example,
+Broken out for readability:
+cmp -l file1.bin file2.bin |
+    mawk 'function oct2dec(oct,    dec) {
+              for (i = 1; i <= length(oct); i++) {
+                  dec *= 8;
+                  dec += substr(oct, i, 1)
+              };
+              return dec
+          }
+          {
+              printf "%08X %02X %02X\n", $1, oct2dec($2), oct2dec($3)
+          }'
+
+
+diff + xxd
+Try diff in the following combination of zsh/bash process substitution:
+
+diff -y <(xxd foo1.bin) <(xxd foo2.bin)
+Where:
+
+-y shows you differences side-by-side (optional).
+xxd is CLI tool to create a hexdump output of the binary file.
+Add -W200 to diff for wider output (of 200 characters per line).
+For colors, use colordiff as shown below.
+colordiff + xxd
+If you've colordiff, it can colorize diff output, e.g.:
+
+colordiff -y <(xxd foo1.bin) <(xxd foo2.bin)
+Otherwise install via: sudo apt-get install colordiff.
+
+
+vimdiff + xxd
+You can also use vimdiff, e.g.
+
+vimdiff <(xxd foo1.bin) <(xxd foo2.bin)
+
+Method that works for byte addition / deletion
+
+diff <(od -An -tx1 -w1 -v file1) \
+     <(od -An -tx1 -w1 -v file2)
+
+Generate a test case with a single removal of byte 64:
+
+for i in `seq 128`; do printf "%02x" "$i"; done | xxd -r -p > file1
+for i in `seq 128`; do if [ "$i" -ne 64 ]; then printf "%02x" $i; fi; done | xxd -r -p > file2
+
+If you also want to see the ASCII version of the character:
+
+bdiff() (
+  f() (
+    od -An -tx1c -w1 -v "$1" | paste -d '' - -
+  )
+  diff <(f "$1") <(f "$2")
+)
+
+bdiff file1 file2
+
+Short answer
+
+vimdiff <(xxd -c1 -p first.bin) <(xxd -c1 -p second.bin)
+When using hexdumps and text diff to compare binary files, especially xxd, the additions and removals of bytes become shifts in addressing which might make it difficult to see. This method tells xxd to not output addresses, and to output only one byte per line, which in turn shows exactly which bytes were changed, added, or removed. You can find the addresses later by searching for the interesting sequences of bytes in a more "normal" hexdump (output of xxd first.bin).
+
+
+12
+
+I'd recommend hexdump for dumping binary files to textual format and kdiff3 for diff viewing.
+
+hexdump myfile1.bin > myfile1.hex
+hexdump myfile2.bin > myfile2.hex
+kdiff3 myfile1.hex myfile2.hex
+
+The hexdiff is a program designed to do exactly what you're looking for.
+
+Usage:
+
+hexdiff file1 file2
+It displays the hex (and 7-bit ASCII) of the two files one above the other, with any differences highlighted. Look at man hexdiff for the commands to move around in the file, and a simple q will quit.
+
