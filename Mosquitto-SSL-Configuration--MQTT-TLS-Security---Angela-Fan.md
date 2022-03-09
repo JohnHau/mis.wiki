@@ -31,8 +31,9 @@ sudo apt-get install openssl
 
 Although the commands to create the various certificates and keys are given in this Mosquitto manual page. Here is a quick snapshot:
 
-tls-manual-page-mods
 
+
+![image](https://user-images.githubusercontent.com/43105907/157416274-2c02368b-deff-4c36-bcac-23bf522009a6.png)
 There is a problem with the page because openssl no longer comes with a CA certificate, and so you will need to create your own self signed CA certificate.
 
 You should also note that when you generate keys you shouldn’t use encryption (the -ds3 switch) for the server certificate as this creates a password protected key which the broker can’t decode.
@@ -54,6 +55,8 @@ Edit the client script to use TLS and the CA certificate. -details below
 Note: when entering the country, organisation etc in the form don’t use exactly the same information for the CA and the server certificate as it causes problems. Here is a screen shot of a comment from a reader that brought it to my attention:
 
 
+![image](https://user-images.githubusercontent.com/43105907/157416377-06559561-04e4-4dbf-aee0-18cd86714540.png)
+
 Detailed Steps
 Note this as done on a windows XP machine.
 
@@ -64,7 +67,7 @@ First create a key pair for the CA
 
 Command is:   openssl genrsa -des3 -out ca.key 2048
 
-create-ca-key
+![image](https://user-images.githubusercontent.com/43105907/157416479-b82ff49f-5a4a-46f3-b90d-e6102615d078.png)
 
 Note: it is OK to create a password protected key for the CA.
 
@@ -73,14 +76,17 @@ Now Create a certificate for the CA using the CA key that we created in step 1
 
 Command is:  openssl req -new -x509 -days 1826 -key ca.key -out ca.crt
 
-create-ca-certificate
+
+![image](https://user-images.githubusercontent.com/43105907/157416599-69895dd6-2b8c-4737-af6c-55a41d2a34c8.png)
+
 
 Step 3:
 Now we create a server key pair that will be used by the broker
 
 Command is: openssl genrsa -out server.key 2048
 
-create-server-key
+![image](https://user-images.githubusercontent.com/43105907/157416689-d96f637a-7d16-471b-a519-cde89876e388.png)
+
 
 Step 4:
 Now we create a certificate request .csr. When filling out the form the common name is important and is usually the domain name of the server.
@@ -91,7 +97,8 @@ You could use the IP address or Full domain name. You must use the same name whe
 
 Command is: openssl req -new -out server.csr -key server.key
 
-create-server-certificate-request
+![image](https://user-images.githubusercontent.com/43105907/157416809-3f94e6c8-93c6-4fe2-bdce-d5b98a9837be.png)
+
 
 Note: We don’t send this to the CA as we are the CA
 Step 5:
@@ -99,12 +106,14 @@ Now we use the CA key to verify and sign the server certificate. This creates th
 
 Command is:  openssl x509 -req -in server.csr -CA ca.crt -CAkey ca.key -CAcreateserial -out server.crt -days 360
 
-create-signed-server-certificate
+![image](https://user-images.githubusercontent.com/43105907/157416911-02bd1889-1d63-47f8-b55a-bad71697079a.png)
+
 
 Step 6:
 The above steps created various files. This is what the directory looks like now:
 
-key-certificate-files
+![image](https://user-images.githubusercontent.com/43105907/157416988-e1b2c7b8-a1c9-4d99-acd1-708dca8e95ab.png)
+
 
 Note: We don’t need to copy the CA.key file. This file is used when creating new server or client certificates.
 
@@ -122,7 +131,9 @@ Step 9:
 
 Edit the mosquitto.conf file as shown:
 
-mosquitto-conf-tls
+![image](https://user-images.githubusercontent.com/43105907/157417104-4acc18b5-a05c-43c0-95f4-f3255ad65958.png)
+
+
 
 Notes:
 
@@ -163,13 +174,45 @@ Unfortunately there is no easy way of seeing this.
 
 This is the Python script I used:
 
-tls-test-script
+![image](https://user-images.githubusercontent.com/43105907/157417231-dde9e99f-ece9-49d0-a221-1a2cd5ca9269.png)
+
 
 To test using the mosquitto_pub client use:
 
-test-tls-mos-pub
+![image](https://user-images.githubusercontent.com/43105907/157417313-6b074478-50c1-4a00-9861-128a50c773a7.png)
+
 
 Failure Example
 This shows that the common name you enter on the certificate must match the name used by the client when it connects. If not it doesn’t work.
 
-ca-common-name-error
+
+![image](https://user-images.githubusercontent.com/43105907/157417422-60edc2cc-343e-492a-b836-a0d035279d48.png)
+
+
+LS Versions
+Starting with v1.6 I  the support for tlsv1.1 was removed . You need to add the line
+
+tls_version tlsv1.2
+to your configuration file and when testing set the version e.g.
+
+C:\mos>mosquitto_pub -h 192.168.1.41 -p 8883 -t test -m test --cafile c:/python34/steve/mqtt-demos/ca.crt --tls-version tlsv1.2
+
+You can see the change log here -https://mosquitto.org/ChangeLog.txt
+
+Reported Problems and Solutions
+Wrong/Old openssl version reported on Centos 7. Update openssl fixed it.
+Problems when using capath on mosquitto_pub tool. Use cafile instead -mosquitto_pub -h host.name -u username -P password -t test/topic -p 8883 –cafile ~/keys/ca.crt -m message
+Problems with Server name on certificate. Use the tls_insecure_set(True) on the python client or the –insecure switch in the mosquitto_pub tool.
+Useful OpenSSL Commands
+Verify that a server certificate is signed by a particular CA. Use the Ca.crt file and the server.crt file.
+
+openssl verify -CAfile ca.crt server.crt
+
+it should return
+
+server.crt: OK
+
+Shell Scripts
+To save you typing I’ve created two Linux shell scripts that run the commands and create server and client certificates and keys as in this tutorial and the client certificate tutorial.
+
+Download scripts
