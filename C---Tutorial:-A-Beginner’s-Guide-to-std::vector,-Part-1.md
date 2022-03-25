@@ -1,3 +1,7 @@
+
+https://www.codeguru.com/cplusplus/c-tutorial-a-beginners-guide-to-stdvector-part-1/
+
+
 This C++ tutorial is meant to help beginning and intermediate C++ programmers better understand the standard template class in the C++ programming language. Interested in learning more about C? Visit the TechRepublic Academy.
 
 Using C++ Vectors
