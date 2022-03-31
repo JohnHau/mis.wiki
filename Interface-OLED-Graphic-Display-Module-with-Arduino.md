@@ -1,0 +1,427 @@
+Bored of using LCD display in you Arduino projects again and again? Well! They are indeed a thing of past. Enter the super-cool OLED (Organic Light-Emitting Diode) displays! They’re super-light, almost paper-thin, theoretically flexible, and produce a brighter and crisper picture.
+
+SSD1306 OLED Driver & its interfaces
+At the heart of the module is a powerful single-chip CMOS OLED driver controller – SSD1306. It can communicate with the microcontroller in multiple ways including I2C and SPI.
+
+SPI is generally faster than I2C but requires more I/O pins. While I2C requires only two pins and can be shared with other I2C peripherals. It’s a trade-off between pins and speed. So, it really boils down to your choice.
+
+![image](https://user-images.githubusercontent.com/43105907/161011467-96d6a7af-5ae9-4230-8df9-20a212c8190a.png)
+
+![image](https://user-images.githubusercontent.com/43105907/161011519-3908fb09-c3e5-4e71-9057-7ea12135e11e.png)
+
+![image](https://user-images.githubusercontent.com/43105907/161011578-88ad653d-910a-4b86-8007-5b1128243f33.png)
+
+![image](https://user-images.githubusercontent.com/43105907/161011628-17f2f20e-d3c7-4044-87e1-d957ce498919.png)
+
+![image](https://user-images.githubusercontent.com/43105907/161011699-0daaea78-7e09-4a4f-a146-4740bf6c09b3.png)
+
+![image](https://user-images.githubusercontent.com/43105907/161011785-0e9ae4a2-fd4f-4c72-85f1-91f61718c93a.png)
+
+![image](https://user-images.githubusercontent.com/43105907/161011814-58b021cb-c2a5-4309-ac72-296d9f3f1aa8.png)
+
+![image](https://user-images.githubusercontent.com/43105907/161011867-794d1b46-35ab-4237-8923-0e83bb00e804.png)
+
+![image](https://user-images.githubusercontent.com/43105907/161011912-edb92a93-bb25-40fc-9ee7-8caff737513c.png)
+
+Wiring OLED display module to Arduino Uno
+Before we get to uploading code and sending data to the display, let’s hook the display up to the Arduino.
+
+Connections are fairly simple. Start by connecting VCC pin to the 5V output on the Arduino and connect GND to ground.
+Now we are remaining with the pins that are used for I2C communication. Note that each Arduino Board has different I2C pins which should be connected accordingly. On the Arduino boards with the R3 layout, the SDA (data line) and SCL (clock line) are on the pin headers close to the AREF pin. They are also known as A5 (SCL) and A4 (SDA).
+
+If you have a Mega, the pins are different! You’ll want to use digital 21 (SCL) and 20 (SDA). Refer below table for quick understanding.
+
+![image](https://user-images.githubusercontent.com/43105907/161012042-6beceaa3-9e96-4d3d-b53a-d48da4303630.png)
+
+![image](https://user-images.githubusercontent.com/43105907/161012088-2afa4deb-4ad4-49b4-8044-f7f71f6022d1.png)
+
+Installing Library for OLED Display Module
+The SSD1306 controller of the OLED display has flexible yet complex drivers. Vast knowledge on memory addressing is required in order to use the SSD1306 controller. Fortunately, Adafruit’s SSD1306 library was written to hide away the complexities of the SSD1306 controller so that we can issue simple commands to control the display.
+
+To install the library navigate to the Sketch > Include Library > Manage Libraries… Wait for Library Manager to download libraries index and update list of installed libraries.
+![image](https://user-images.githubusercontent.com/43105907/161012187-5cad6208-458f-4c9c-ac39-5d9204e3086a.png)
+
+![image](https://user-images.githubusercontent.com/43105907/161012225-ea1f10eb-a152-40ec-8c14-71cc473003eb.png)
+
+![image](https://user-images.githubusercontent.com/43105907/161012284-6c50c61f-a207-43ab-ba69-b530c1ed4a39.png)
+
+![image](https://user-images.githubusercontent.com/43105907/161013387-5ef5bbb2-51ef-434a-97a6-f74a19b8a8d0.png)
+
+![image](https://user-images.githubusercontent.com/43105907/161013476-da1e8a13-2cf4-49e6-9711-a01ded9cb15d.png)
+
+![image](https://user-images.githubusercontent.com/43105907/161013551-98f6cced-150b-4855-8d18-f67a283e52b1.png)
+
+![image](https://user-images.githubusercontent.com/43105907/161013645-3a5e741d-6445-47ef-8b4c-3703aaf6b45b.png)
+
+Arduino Code – Displaying Text
+Now comes the interesting stuff!
+
+The following test sketch will print ‘Hello World!’ message on the display. It also includes
+
+Displaying Inverted text
+Displaying Numbers
+Displaying Numbers with base (Hex, Dec)
+Displaying ASCII symbols
+Scrolling Text Horizontally & Vertically
+Scrolling part of the display
+This will give you complete understanding about how to use the OLED display and can serve as the basis for more practical experiments and projects. Try the sketch out and then we will dissect it in some detail.
+
+When building the sketch, the IDE will display a low memory warning message. This is because the library allocates 1KB of memory from ATmega328P as display buffer. You can ignore it.
+
+
+#include <SPI.h>
+#include <Wire.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_SSD1306.h>
+
+Adafruit_SSD1306 display(-1);
+
+void setup()   
+{                
+	// initialize with the I2C addr 0x3C
+	display.begin(SSD1306_SWITCHCAPVCC, 0x3C);  
+
+	// Clear the buffer.
+	display.clearDisplay();
+
+	// Display Text
+	display.setTextSize(1);
+	display.setTextColor(WHITE);
+	display.setCursor(0,28);
+	display.println("Hello world!");
+	display.display();
+	delay(2000);
+	display.clearDisplay();
+
+	// Display Inverted Text
+	display.setTextColor(BLACK, WHITE); // 'inverted' text
+	display.setCursor(0,28);
+	display.println("Hello world!");
+	display.display();
+	delay(2000);
+	display.clearDisplay();
+
+	// Changing Font Size
+	display.setTextColor(WHITE);
+	display.setCursor(0,24);
+	display.setTextSize(2);
+	display.println("Hello!");
+	display.display();
+	delay(2000);
+	display.clearDisplay();
+
+	// Display Numbers
+	display.setTextSize(1);
+	display.setCursor(0,28);
+	display.println(123456789);
+	display.display();
+	delay(2000);
+	display.clearDisplay();
+
+	// Specifying Base For Numbers
+	display.setCursor(0,28);
+	display.print("0x"); display.print(0xFF, HEX); 
+	display.print("(HEX) = ");
+	display.print(0xFF, DEC);
+	display.println("(DEC)"); 
+	display.display();
+	delay(2000);
+	display.clearDisplay();
+
+	// Display ASCII Characters
+	display.setCursor(0,24);
+	display.setTextSize(2);
+	display.write(3);
+	display.display();
+	delay(2000);
+	display.clearDisplay();
+
+	// Scroll full screen
+	display.setCursor(0,0);
+	display.setTextSize(1);
+	display.println("Full");
+	display.println("screen");
+	display.println("scrolling!");
+	display.display();
+	display.startscrollright(0x00, 0x07);
+	delay(2000);
+	display.stopscroll();
+	delay(1000);
+	display.startscrollleft(0x00, 0x07);
+	delay(2000);
+	display.stopscroll();
+	delay(1000);    
+	display.startscrolldiagright(0x00, 0x07);
+	delay(2000);
+	display.startscrolldiagleft(0x00, 0x07);
+	delay(2000);
+	display.stopscroll();
+	display.clearDisplay();
+
+	// Scroll part of the screen
+	display.setCursor(0,0);
+	display.setTextSize(1);
+	display.println("Scroll");
+	display.println("some part");
+	display.println("of the screen.");
+	display.display();
+	display.startscrollright(0x00, 0x00);
+}
+
+void loop() {}
+
+
+![image](https://user-images.githubusercontent.com/43105907/161013820-387061a3-4251-4a24-b2a2-99e19448a31c.png)
+
+![image](https://user-images.githubusercontent.com/43105907/161013917-3d7d04a9-8a7c-4a22-8b22-789eaf07612b.png)
+
+![image](https://user-images.githubusercontent.com/43105907/161013966-b3932d70-11e2-463f-b8d3-1876c6a80ea7.png)
+
+![image](https://user-images.githubusercontent.com/43105907/161014022-26780ebd-f912-4404-bfad-318b4787b1b8.png)
+
+![image](https://user-images.githubusercontent.com/43105907/161014090-efbc9c66-4135-4f28-beaa-c9403344accc.png)
+
+![image](https://user-images.githubusercontent.com/43105907/161014144-deeb785d-d976-445f-ab2a-1381d9bd0145.png)
+
+![image](https://user-images.githubusercontent.com/43105907/161014203-0d0294ea-04f5-49c8-86a2-c1249796b305.png)
+
+![image](https://user-images.githubusercontent.com/43105907/161014261-3f820306-b6ae-4c83-8a0e-f11a3d506b01.png)
+
+![image](https://user-images.githubusercontent.com/43105907/161014332-4b066297-da60-45f0-8612-b6cda8f46881.png)
+
+You can scroll the display horizontally by calling startscrollright() & startscrollleft() functions and diagonally by calling startscrolldiagright() & startscrolldiagleft(). All these functions accept two parameters viz. start page and stop page. Refer to OLED Memory Map section for explanation of the pages. As there are eight pages in the display from 0 to 7, you can scroll entire screen by scrolling all the pages i.e. passing parameters 0x00 and 0x07.
+
+To stop display from scrolling you can use stopscroll() function.
+
+![image](https://user-images.githubusercontent.com/43105907/161014407-50a4c2c0-7825-400a-b6b4-2129bf7c0b6e.png)
+
+Arduino Code – Basic Drawings
+In this example, we’re going to try some basic drawings. This sketch demonstrates many drawing functions, including rectangles, round rectangles, circles and triangles. Try the sketch out and then we will dissect it in some detail.
+
+#include <SPI.h>
+#include <Wire.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_SSD1306.h>
+
+Adafruit_SSD1306 display(-1);
+
+void setup()   
+{                
+	// initialize with the I2C addr 0x3C
+	display.begin(SSD1306_SWITCHCAPVCC, 0x3C);  
+
+	// Clear the buffer.
+	display.clearDisplay();
+
+	display.setTextSize(1);
+	display.setTextColor(WHITE);
+	display.setCursor(0,0);
+	display.println("Rectangle");
+	display.drawRect(0, 15, 60, 40, WHITE);
+	display.display();
+	delay(2000);
+	display.clearDisplay();
+
+	display.setTextSize(1);
+	display.setTextColor(WHITE);
+	display.setCursor(0,0);
+	display.println("Filled Rectangle");
+	display.fillRect(0, 15, 60, 40, WHITE);
+	display.display();
+	delay(2000);
+	display.clearDisplay();
+
+	display.setTextSize(1);
+	display.setTextColor(WHITE);
+	display.setCursor(0,0);
+	display.println("Round Rectangle");
+	display.drawRoundRect(0, 15, 60, 40, 8, WHITE);
+	display.display();
+	delay(2000);
+	display.clearDisplay();
+
+	display.setTextSize(1);
+	display.setTextColor(WHITE);
+	display.setCursor(0,0);
+	display.println("Filled Round Rectangl");
+	display.fillRoundRect(0, 15, 60, 40, 8, WHITE);
+	display.display();
+	delay(2000);
+	display.clearDisplay();
+
+	display.setTextSize(1);
+	display.setTextColor(WHITE);
+	display.setCursor(0,0);
+	display.println("Circle");
+	display.drawCircle(20, 35, 20, WHITE);
+	display.display();
+	delay(2000);
+	display.clearDisplay();
+
+	display.setTextSize(1);
+	display.setTextColor(WHITE);
+	display.setCursor(0,0);
+	display.println("Filled Circle");
+	display.fillCircle(20, 35, 20, WHITE);
+	display.display();
+	delay(2000);
+	display.clearDisplay();
+
+	display.setTextSize(1);
+	display.setTextColor(WHITE);
+	display.setCursor(0,0);
+	display.println("Triangle");
+	display.drawTriangle(30, 15, 0, 60, 60, 60, WHITE);
+	display.display();
+	delay(2000);
+	display.clearDisplay();
+
+	display.setTextSize(1);
+	display.setTextColor(WHITE);
+	display.setCursor(0,0);
+	display.println("Filled Triangle");
+	display.fillTriangle(30, 15, 0, 60, 60, 60, WHITE);
+	display.display();
+	delay(2000);
+	display.clearDisplay();
+}
+
+void loop() {}
+
+![image](https://user-images.githubusercontent.com/43105907/161014560-99441c37-b1b0-43c2-8818-32fab1e012be.png)
+
+
+![image](https://user-images.githubusercontent.com/43105907/161014610-11f2d439-e910-4f70-b547-0e7126859a16.png)
+
+![image](https://user-images.githubusercontent.com/43105907/161014661-fb2b7f94-1df6-4f5b-bc73-3b66268c2844.png)
+
+![image](https://user-images.githubusercontent.com/43105907/161014748-dd58b3b7-9ea3-4544-9d56-8f03bf5a338e.png)
+
+Arduino Code – Displaying Bitmap
+This last example shows how to draw bitmap images to the OLED Display. This is useful for creating splash screens of company logos, making sprites or just creating fun graphics for displaying information. Copy the following code, paste it into the Arduino IDE and click upload.
+
+#include <SPI.h>
+#include <Wire.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_SSD1306.h>
+
+Adafruit_SSD1306 display(-1);
+
+// Bitmap of MarilynMonroe Image
+const unsigned char MarilynMonroe [] PROGMEM = {
+	0xff, 0xff, 0xff, 0xff, 0xff, 0xf8, 0x1f, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0xff, 0xff, 0xc0, 0x1f, 0xff, 0xff, 0xf0, 0x41, 0xff, 0xff, 0xff, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0xff, 0xff, 0x80, 0x7f, 0xff, 0xff, 0xf8, 0x03, 0xff, 0xff, 0xff, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0xff, 0xff, 0xf9, 0xff, 0xff, 0xff, 0xe0, 0x07, 0xff, 0xff, 0xff, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0xff, 0xff, 0x87, 0xff, 0xff, 0xff, 0xf8, 0x03, 0xff, 0xff, 0xff, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0xff, 0xff, 0x07, 0xff, 0xff, 0xff, 0xf8, 0x01, 0xf1, 0xff, 0xff, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0xff, 0xff, 0x9f, 0xff, 0xff, 0xff, 0xf8, 0x00, 0xf8, 0xff, 0xff, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0xff, 0xff, 0xbf, 0xff, 0xff, 0xff, 0xfc, 0x02, 0x78, 0x7f, 0xff, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0xff, 0xff, 0xfc, 0x3f, 0xff, 0xff, 0xfe, 0x03, 0x7c, 0x1f, 0xff, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0xff, 0xff, 0xf0, 0x07, 0xff, 0xff, 0xfe, 0x01, 0xfe, 0x1f, 0xff, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0xff, 0xfd, 0xe0, 0x03, 0xff, 0xff, 0xfc, 0x00, 0xfe, 0x0f, 0xff, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0xff, 0xfe, 0x87, 0xe0, 0xff, 0xff, 0xfc, 0x00, 0x06, 0x07, 0xff, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0xff, 0xfc, 0x1f, 0xf9, 0xff, 0xff, 0xfc, 0x00, 0x02, 0x07, 0xff, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0xff, 0xf8, 0x1f, 0xff, 0xff, 0xff, 0xfc, 0x00, 0xc3, 0xc3, 0xff, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0xff, 0xf0, 0x3f, 0xff, 0xff, 0xe0, 0x0c, 0x00, 0xe7, 0x81, 0xff, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0xff, 0xf0, 0x0f, 0xff, 0xff, 0xe0, 0x02, 0x00, 0x02, 0x00, 0xff, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0xff, 0xf0, 0x0f, 0xff, 0xff, 0xe0, 0x01, 0x00, 0x00, 0x00, 0x3f, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0xff, 0x80, 0x00, 0x3f, 0xff, 0xff, 0xe0, 0x00, 0x00, 0x1e, 0x3f, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0xfc, 0x00, 0x00, 0x0f, 0xff, 0x3f, 0xf8, 0x00, 0x18, 0x7f, 0x1f, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0xf8, 0x01, 0x80, 0x03, 0xfc, 0x3f, 0xfc, 0x00, 0x70, 0xfe, 0x1f, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0xf0, 0x43, 0xff, 0xff, 0xf8, 0x7f, 0xf8, 0x00, 0x00, 0x7e, 0x1f, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0xe0, 0x07, 0xff, 0xff, 0xf0, 0xff, 0xfc, 0x00, 0x00, 0x7c, 0x3f, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0xe0, 0x0f, 0xff, 0xff, 0xf1, 0xef, 0xf8, 0x00, 0x01, 0xfc, 0x3f, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0xe4, 0xff, 0xff, 0xff, 0xf3, 0x80, 0xa0, 0x00, 0x07, 0xfc, 0xaf, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0xec, 0x5f, 0xff, 0xff, 0xe7, 0xf0, 0x00, 0x00, 0x03, 0xfe, 0xdf, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0xee, 0x7f, 0xff, 0xff, 0xc7, 0xf8, 0x00, 0x00, 0x03, 0xff, 0xdf, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0xfe, 0x7f, 0xff, 0xf7, 0xc7, 0xff, 0x06, 0x00, 0x03, 0xff, 0xbf, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0xfe, 0x5f, 0xff, 0xc7, 0x07, 0xff, 0x80, 0x00, 0x07, 0xdb, 0xbf, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0xee, 0xff, 0xff, 0x80, 0x03, 0xff, 0xc0, 0x00, 0x03, 0xc3, 0x0f, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0xfe, 0xff, 0xff, 0x98, 0x03, 0xff, 0xf8, 0x00, 0x07, 0xe0, 0x0f, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0xef, 0xff, 0xff, 0xf8, 0x01, 0xff, 0xfc, 0x01, 0x07, 0xfc, 0x1f, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0xcf, 0xef, 0xff, 0xff, 0xe1, 0xff, 0xfc, 0x01, 0x07, 0xf8, 0x1f, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0x9f, 0xff, 0xff, 0x7f, 0xf1, 0xff, 0xf8, 0x02, 0x07, 0x88, 0x3f, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0xcf, 0xef, 0xf8, 0x0f, 0xff, 0xff, 0xe0, 0x00, 0x07, 0x84, 0x3f, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0xe7, 0xef, 0xf0, 0x04, 0x7f, 0xff, 0xc0, 0x00, 0x07, 0x84, 0x7f, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0x3f, 0xff, 0xe0, 0x00, 0x1f, 0xff, 0x80, 0x00, 0x06, 0x04, 0xff, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0x3f, 0x7f, 0xe1, 0xf0, 0x07, 0xff, 0x80, 0x00, 0x07, 0x06, 0xff, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0xff, 0xff, 0xc3, 0xfe, 0x03, 0xff, 0x00, 0x00, 0x03, 0x80, 0xff, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0xf2, 0x3f, 0xc6, 0x7f, 0x81, 0xce, 0x00, 0x00, 0x01, 0xc1, 0xff, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0xe0, 0x3f, 0xc0, 0x07, 0xc1, 0xfe, 0x00, 0x00, 0x0d, 0xc0, 0x7f, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0xe0, 0x3f, 0xc0, 0x01, 0xe0, 0xfc, 0x00, 0x00, 0x0f, 0xc0, 0x7f, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0xc0, 0x3f, 0xc0, 0x00, 0x50, 0xfc, 0x00, 0x00, 0x0e, 0xc0, 0xff, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0xc0, 0x3f, 0xc0, 0x00, 0x18, 0xf8, 0x00, 0x00, 0x0e, 0xc1, 0xff, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0xc0, 0x3f, 0xc0, 0x00, 0x00, 0xf8, 0x00, 0x00, 0x66, 0x81, 0xff, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0xc0, 0x1f, 0xc7, 0x80, 0x00, 0xf8, 0x00, 0x01, 0xe0, 0x00, 0xff, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0xc0, 0x1f, 0xc1, 0xe0, 0x01, 0xf8, 0x00, 0x03, 0xf0, 0x01, 0xff, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0x80, 0x1f, 0xc0, 0x3e, 0x03, 0xf0, 0x00, 0x00, 0xe0, 0x03, 0xff, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0x00, 0x1f, 0xe0, 0xe0, 0x03, 0xf2, 0x00, 0x00, 0xc0, 0x03, 0xff, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0x80, 0x1f, 0xf0, 0x00, 0x07, 0xe6, 0x00, 0x00, 0xc0, 0x03, 0xff, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0x80, 0x1f, 0xff, 0x00, 0x1f, 0xee, 0x00, 0x00, 0x80, 0x07, 0xff, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0xb8, 0x0f, 0xff, 0xf0, 0x3f, 0xdc, 0x00, 0x00, 0x00, 0x0f, 0xff, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0xbc, 0x0f, 0xff, 0xff, 0xff, 0xdc, 0x00, 0x00, 0x00, 0x0f, 0xff, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0x9e, 0x0f, 0xff, 0xff, 0xff, 0xf8, 0x00, 0x00, 0x00, 0x1f, 0xff, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0x08, 0x0f, 0xff, 0xff, 0xff, 0x70, 0x00, 0x00, 0x00, 0x1f, 0xff, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0x00, 0x0b, 0xff, 0xff, 0xfe, 0xe0, 0x00, 0x00, 0x00, 0x1f, 0xff, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0x00, 0x0b, 0xff, 0xff, 0xf9, 0xc0, 0x00, 0x00, 0x00, 0x3f, 0xff, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0x3c, 0x09, 0xff, 0xff, 0xf1, 0x80, 0x00, 0x00, 0x00, 0x7f, 0xff, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0x1e, 0x08, 0x3f, 0xff, 0xc0, 0x00, 0x00, 0x00, 0x00, 0x7f, 0xff, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0x1f, 0x08, 0x03, 0xff, 0x00, 0x00, 0x00, 0x00, 0x00, 0x7f, 0xff, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0x00, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x1f, 0xff, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0x80, 0x1c, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x1f, 0xff, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0xce, 0x1c, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x1f, 0xff, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0xfe, 0x1c, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x3f, 0xff, 0xff, 0xff, 
+	0xff, 0xff, 0xff, 0xff, 0x7e, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x7f, 0xff, 0xff, 0xff
+};
+
+void setup()   
+{                
+	// initialize with the I2C addr 0x3C
+	display.begin(SSD1306_SWITCHCAPVCC, 0x3C);  
+
+	// Clear the buffer.
+	display.clearDisplay();
+
+	// Display bitmap
+	display.drawBitmap(0, 0,  MarilynMonroe, 128, 64, WHITE);
+	display.display();
+
+	// Invert Display
+	//display.invertDisplay(1);
+}
+
+void loop() {}
+
+![image](https://user-images.githubusercontent.com/43105907/161014903-ca32c9cf-1e39-4f87-b76e-df3a95f1b1c3.png)
+![image](https://user-images.githubusercontent.com/43105907/161014943-53fd2e48-6446-48d0-81db-73df6d6bd753.png)
+
+Online Bitmap Array Generator – image2cpp
+There’s an online application called image2cpp – http://javl.github.io/image2cpp/ which can convert your image into an array. Image2cpp is newer and much more powerful than LCD Assistant (later solution). It will allow you to:
+
+Convert multiple images simultaneously.
+Scale your image file – Stretch/Scale to fit/Original
+Adjust the Brightness threshold between black and white.
+Re-center the image vertically and / or horizontally.
+Reverse image colors
+This tool is so powerful that it can work offline as well. Simply save the page to your PC and open it in your browser. Thanks to Jasper van Loenen for his excellent contribution.
+
+To begin with, open image2cpp in your browser and select any image you want to display on OLED screen.
+
+![image](https://user-images.githubusercontent.com/43105907/161015076-e0030774-1774-4fac-95de-198b2755c586.png)
+
+![image](https://user-images.githubusercontent.com/43105907/161015136-c950f567-81d0-4622-bdf5-9f6f524bb472.png)
+
+![image](https://user-images.githubusercontent.com/43105907/161015209-537638a5-b59d-4df7-84ae-33e09fd76314.png)
+
+![image](https://user-images.githubusercontent.com/43105907/161015277-8d7af300-aeaa-4bdd-ab6a-466fcc718e97.png)
+
+![image](https://user-images.githubusercontent.com/43105907/161015333-e6280bfb-e91d-4c7a-8000-0d3cb52f211c.png)
+
+![image](https://user-images.githubusercontent.com/43105907/161015404-0b93862a-31a5-457a-ab18-bdfe26064384.png)
+
+![image](https://user-images.githubusercontent.com/43105907/161015452-681efe1d-bd9c-47b1-b37c-3d2cf8c7b12e.png)
+
+![image](https://user-images.githubusercontent.com/43105907/161015501-a6a29cb8-f153-42da-b72f-318444739563.png)
+
+
