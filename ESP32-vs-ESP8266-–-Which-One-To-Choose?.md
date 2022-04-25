@@ -1,3 +1,6 @@
+https://www.electronicshub.org/esp32-vs-esp8266/
+
+
 Internet of Things has turned out to be a hot topic both in the academic as well as industrial field. In the year 2016, the company Espressif, which was based in China, released an advanced version of ESP8266 i.e., the ESP32. ESP8266 was released by them in 2014.
 
 The two low-cost microcontrollers commonly used as IoT devices. Both functions to interact with other IoT platforms. The two devices are very important tools of IoT but naturally have their own function and flaws. Today, in this article we will discuss the two popular microcontrollers.
