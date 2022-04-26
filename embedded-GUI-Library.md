@@ -71,13 +71,15 @@ http://embeddedpartners.co.il/services/
 
 
 
-
+https://hushell.github.io/papers/hug2010.pdf
 
 
 http://uu.diva-portal.org/smash/get/diva2:1651032/FULLTEXT01.pdf
 
 
 
+
+http://embeddedlightning.com/ugui/
 
 
 
