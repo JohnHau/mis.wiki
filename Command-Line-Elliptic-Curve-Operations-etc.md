@@ -243,15 +243,97 @@ https://help.internetx.com/display/SSLEN/OpenSSL+-+Most+Common+Commands
 
 
 
+https://www.thedigitalcatonline.com/blog/2018/04/25/rsa-keys/
+
+
+
+https://cheat.readthedocs.io/en/latest/openssl.html
+
+https://samsclass.info/141/proj/pCH-RKF.htm
+
+https://www.cryptopp.com/wiki/Keys_and_Formats
+
+https://stevenschwenke.de/fileFormatsPemPubCsrCrt
+
+
+https://docs.oracle.com/en-us/iaas/Content/API/Concepts/apisigningkey.htm
+
+
+http://fileformats.archiveteam.org/wiki/PEM_encoded_RSA_private_key
+
+https://cryptography.io/en/latest/hazmat/primitives/asymmetric/serialization/
+
+https://www.ssls.com/knowledgebase/how-can-i-find-the-private-key-for-my-ssl-certificate/
+
+
+https://docs.vmware.com/en/VMware-Horizon-Cloud-Service/services/hzncloudmsazure.getstarted15/GUID-CB9FCC7C-4EDD-4252-871B-6A259F1DEA95.html
+
+https://jeffreytse.net/computer/2020/08/18/miscellaneous-of-openssl.html
+
+https://commandlinefanatic.com/cgi-bin/showarticle.cgi?article=art054
+
+
+https://www.rebex.net/sftp.net/features/private-keys.aspx
+https://www.ssh.com/academy/ssh/keygen
+
+
+https://megamorf.gitlab.io/cheat-sheets/openssl/
+
+
+https://techjourney.net/how-to-decrypt-an-enrypted-ssl-rsa-private-key-pem-key/
+
+https://support.digium.com/s/article/What-can-I-do-if-I-m-getting-an-RSA-Private-Key-is-invalid-error-when-putting-in-the-key-file-for-SSL-Certficate
+
+https://man.openbsd.org/openssl.1
 
 
 
 
 
+https://kb.vander.host/security/how-to-generate-rsa-public-and-private-key-pair-in-pkcs8-format/
+
+
+https://support-acquia.force.com/s/article/360004119234-Verifying-the-validity-of-an-SSL-certificate
+
+https://docs.snowflake.com/en/user-guide/key-pair-auth.html
+
+https://documentation.sas.com/doc/en/calcdc/3.5/calencryptmotion/p0s398yxtqumuvn1x98vy3wnp3os.htm
+https://help.globalscape.com/help/archive/eft6-2/mergedprojects/eft/using_openssl.htm
+https://docs.citrix.com/en-us/citrix-adc/current-release/ssl/ssl-certificates/export-existing-certs-keys.html
+
+https://kb.novaordis.com/index.php/Openssl_Operations
+https://support.comodo.com/index.php?/Knowledgebase/Article/View/684/17/how-do-i-verify-that-a-private-key-matches-a-certificate-openssl
+
+
+
+https://www.programmerall.com/article/76211568722/
+
+https://adfinis.com/en/blog/openssl-x509-certificates/
+
+
+https://mkyong.com/linux/ssl-convert-pem-and-private-key-to-pkcs12/
+https://riptutorial.com/openssl/example/16738/save-private-key
+https://www.baeldung.com/java-read-pem-file-keys
+https://www.gnutls.org/manual/html_node/Managing-encrypted-keys.html
+https://www.sysadmins.lv/blog-en/how-to-join-certificate-and-private-key-to-a-pkcs12pfx-file.aspx
+
+https://martin.kleppmann.com/2013/05/24/improving-security-of-ssh-private-keys.html
+https://support.globalsign.com/ssl/ssl-certificates-installation/converting-certificates-openssl
 
 
 
 
+
+https://support.f5.com/csp/article/K6549
+
+https://www.kinamo.be/en/support/faq/useful-openssl-commands
+
+
+
+https://www.czeskis.com/random/openssl-encrypt-file.html
+
+
+http://certificate.fyicenter.com/2054_OpenSSL_rsa-text_-Print_RSA_Key_in_Text.html
 
 
 
