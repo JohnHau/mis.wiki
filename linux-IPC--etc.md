@@ -403,6 +403,12 @@ https://everythingwhat.com/what-is-difference-between-pipe-and-fifo
 
 
 
+https://slowstarter80.github.io/c/c++/fifo/
+
+https://sourceware.org/legacy-ml/cygwin/2017-03/msg00188.html
+
+
+http://ashishgrover.com/linux-multi-threading-fifos-or-named-pipes/
 
 
 
