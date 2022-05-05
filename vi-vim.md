@@ -177,6 +177,45 @@ http://www.caid.tw/home/related/cscope
 
 
 
+https://opensource.com/article/20/2/how-install-vim-plugins
+
+https://learnvimscriptthehardway.stevelosh.com/chapters/41.html
+
+https://vimways.org/2019/writing-vim-plugin/
+
+
+https://www.linode.com/docs/guides/writing-a-vim-plugin/
+
+https://github.com/junegunn/vim-plug/wiki/tutorial
+
+
+https://www.twilio.com/blog/5-must-have-vim-plugins-that-will-change-your-workflow
+
+
+https://vim.fandom.com/wiki/How_to_write_a_plugin
+
+
+https://linoxide.com/how-to-install-vim-plugins/
+
+
+https://www.linuxfordevices.com/tutorials/linux/vim-plug-install-plugins
+
+https://phrase.com/blog/posts/writing-vim-plugin-ruby/
+
+
+https://www.howtoforge.com/tutorial/vim-editor-plugins-for-software-developers/
+
+
+https://blog.semanticart.com/2017/01/05/lets-write-a-basic-vim-plugin/
+
+
+https://fanwangecon.github.io/Tex4Econ/nontex/install/linux/fn_vim.html
+
+https://linuxhint.com/vim_install_plugins/
+
+https://vimawesome.com/
+
+
 
 
 
