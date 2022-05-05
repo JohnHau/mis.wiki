@@ -156,6 +156,27 @@ https://courses.cs.washington.edu/courses/cse451/13sp/tutorials/tutorial_cscope.
 https://docs.oracle.com/cd/E19205-01/819-5265/bjanq/index.html
 
 
+https://www.embeddedts.com/blog/tag-jumping-in-a-codebase-using-ctags-and-cscope-in-vim/
+
+https://www.mbeckler.org/blog/?p=438
+
+https://codeyarns.com/tech/2017-08-24-how-to-use-vim-with-cscope.html
+
+https://embeddedinn.wordpress.com/tutorials/cscope-vim-for-code-navigation/
+
+
+https://a0gustinus.wordpress.com/2013/06/01/browsing-source-code-in-linux-vimcscope/
+
+https://neovim.io/doc/user/if_cscop.html
+
+
+https://www.studiodessuantbone.com/tips-and-tricks/how-does-cscope-integrate-with-vim/
+
+
+http://www.caid.tw/home/related/cscope
+
+
+
 
 
 
