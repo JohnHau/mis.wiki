@@ -88,6 +88,22 @@ https://tiswww.case.edu/php/chet/bash/bashref.html
 
 
 
+https://linuxize.com/post/bash-read/
+https://www.freebsd.org/cgi/man.cgi?query=bash&sektion=1&format=html
+
+https://www.salvationtaco.com/is-tac-a-shell-builtin-command/
+
+https://elias.rhi.hi.is/bash/bashref_57.html
+
+https://www.foxinfotech.in/2019/04/linux-bash-built-in-commands-cheat-sheet-pdf-image.html
+
+https://www.thegeekstuff.com/2010/08/bash-shell-builtin-commands/
+
+https://opensource.com/article/20/6/bash-source-command
+
+https://www.tutorialspoint.com/unix_commands/bash.htm
+
+
 
 
 
