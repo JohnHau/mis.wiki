@@ -149,3 +149,27 @@ https://codeit.blog/2020/06/24/android-studio-tutorial-alert-dialog/
 https://flexiple.com/android/android-workmanager-tutorial-getting-started/
 
 https://www3.ntu.edu.sg/home/ehchua/programming/android/Android_NDK.html
+
+
+
+
+https://www.browserstack.com/guide/android-app-automation-testing-tools
+
+
+http://www2.decom.ufop.br/imobilis/construindo-o-seu-primeiro-aplicativo/
+
+https://capacitorjs.com/docs/android
+
+
+https://en.wikipedia.org/wiki/Android_(operating_system)
+
+https://google-developer-training.github.io/android-developer-fundamentals-course-concepts-v2/unit-1-get-started/lesson-1-build-your-first-app/1-0-c-introduction-to-android/1-0-c-introduction-to-android.html
+
+https://betterprogramming.pub/plugin-play-ddceafb868eb
+
+
+https://www.arduino.cc/
+
+https://www.datasciencecentral.com/artificial-intelligence-benefits-for-automation-testing/
+
+
