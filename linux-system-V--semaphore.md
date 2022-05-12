@@ -37,6 +37,44 @@ https://pages.cs.wisc.edu/~remzi/OSTEP/threads-sema.pdf
 http://comet.lehman.cuny.edu/jung/cmp426697/Assn3-F11.pdf
 
 
+https://programmer.help/blogs/system-v-semaphore.html
+
+https://usermanual.wiki/Document/semoverview72020Linux20manual20page.1654787307.pdf
+
+https://afteracademy.com/blog/difference-between-mutex-and-semaphore-in-operating-system
+
+https://www.engineersgarage.com/how-to-create-semaphore-in-linux-part-23-24/
+
+https://www.ibm.com/docs/en/i/7.4?topic=ssw_ibm_i_74/apis/ipcsemge.htm
+
+https://www.studytonight.com/operating-system/introduction-to-semaphores
+
+https://barrgroup.com/embedded-systems/how-to/rtos-mutex-semaphore
+
+https://docs.python.org/3/library/multiprocessing.html
+
+https://www.cse.psu.edu/~deh25/cmpsc473/programs/semaphore_sample.c
+
+https://blog.csdn.net/just_lion/article/details/86293913
+
+https://beej.us/guide/bgipc/html/single/bgipc.html
+
+https://karatos.com/art?id=5d2e1b81-f208-4cf9-925f-bb5c528ac84c
+
+https://karatos.com/art?id=736d0c75-df83-4792-82d1-7fdb448cf38a
+
+https://www.sanfoundry.com/operating-system-mcqs-semaphores-1/
+
+https://0xax.gitbooks.io/linux-insides/content/SyncPrim/linux-sync-3.html
+
+https://www.linuxjournal.com/content/primer-container-security
+
+https://tech-related.com/p/i7UKYJHRtx
+
+https://chowdera.com/2022/132/202205120302485333.html
+
+https://www.cnblogs.com/wudymand/p/9226484.html
+
 
 
 
