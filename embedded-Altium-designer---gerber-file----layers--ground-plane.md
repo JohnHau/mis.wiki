@@ -385,7 +385,7 @@ https://www.nec.com/en/global/prod/emistream/altium.html
 https://www.edaboard.com/threads/altium-14-2-no-ground-net-in-pcb-layout.312446/
 
 
-
+https://www.analog.com/media/en/training-seminars/design-handbooks/Basic-Linear-Design/Chapter12.pdf
 
 
 
