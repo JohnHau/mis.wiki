@@ -10,6 +10,55 @@ https://wangchujiang.com/linux-command/c/objdump.html
 
 https://wiki.multimedia.cx/index.php/Objdump
 
+https://linuxgazette.net/issue84/hawk.html
+
+https://users.rust-lang.org/t/cargo-objdump-syntax/49750
+
+https://blog.packagecloud.io/how-to-extract-and-disassmble-a-linux-kernel-image-vmlinuz/
+
+https://programmersought.com/article/6196523469/
+
+https://subscription.packtpub.com/book/networking-and-servers/9781782167105/1/ch01lvl1sec08/linux-tools
+
+https://binutils.sourceware.narkive.com/bSaTgSGk/why-objdump-can-recognize-the-pe-file
+
+https://community.linuxmint.com/software/view/dissy
+
+https://ddmedinski.wordpress.com/2015/03/04/compiled-c-code/
+
+https://www.commandlinefu.com/commands/view/6051/get-all-shellcode-on-binary-file-from-objdump
+
+http://www.linuxcertif.com/man/1/z80-unknown-coff-objdump/
+
+https://blog.fearcat.in/a?ID=01550-81b83ce7-873a-48a6-b655-f3c2c2a1a023
+
+http://lists.linux-xtensa.org/pipermail/linux-xtensa/Week-of-Mon-20131014/001272.html
+
+https://www.adoclib.com/blog/how-to-do-objdump-for-linux-kernel-image.html
+
+https://uwnthesis.wordpress.com/2014/03/06/how-to-use-objdump-using-gcc-and-c-the-visual-guide/
+
+https://newbedev.com/how-to-disassemble-modify-and-then-reassemble-a-linux-executable
+
+https://os.51cto.com/article/711150.html
+
+https://www.codeweavers.com/blog/aeikum/2022/6/3/debugging-wine-with-x86-hardware-debug-registers
+
+https://javamana.com/2022/159/202206080410387351.html
+
+https://issuemode.com/issues/agalwood/Motrix/91473338
+
+https://pythonlang.dev/repo/xavierd-clang_complete/
+
+https://cn-sec.com/archives/1099872.html
+
+https://segmentfault.com/a/1190000041949039
+
+
+
+
+
+
 
 
 https://man7.org/linux/man-pages/man1/objdump.1.html
