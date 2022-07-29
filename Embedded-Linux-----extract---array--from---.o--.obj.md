@@ -1,4 +1,6 @@
 https://www.cs.swarthmore.edu/~newhall/unixhelp/binaryfiles.html
+
+https://linuxtools-rst.readthedocs.io/zh_CN/latest/tool/readelf.html
 https://www3.physnet.uni-hamburg.de/physnet/Tru64-Unix/HTML/APS31DTE/DOCU_013.HTM
 https://binarydodo.wordpress.com/2016/05/09/investigating-linking-with-common-symbols-in-elf/
 
