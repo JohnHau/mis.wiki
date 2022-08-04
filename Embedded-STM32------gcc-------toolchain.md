@@ -1,6 +1,6 @@
 https://www.st.com/content/st_com/en/campaigns/stm32u5-ultra-low-power-mcus.html?ecmp=tt24372_gl_ps_nov2021&aw_kw=stm32&aw_m=p&aw_c=15454765354&aw_tg=aud-1115097678232:kwd-297357043325&aw_gclid=CjwKCAjwnZaVBhA6EiwAVVyv9ExXo_VV2NXoeUETCI13GTFp1GsUzmHH7i_VEdK1xouiMuhbSKrFRhoCGA0QAvD_BwE&gclid=CjwKCAjwnZaVBhA6EiwAVVyv9ExXo_VV2NXoeUETCI13GTFp1GsUzmHH7i_VEdK1xouiMuhbSKrFRhoCGA0QAvD_BwE
 
-
+https://www.electro-tech-online.com/threads/parsing-message-packets-using-finite-state-machine.134424/
 
 
 https://developer.arm.com/downloads/-/gnu-rm
