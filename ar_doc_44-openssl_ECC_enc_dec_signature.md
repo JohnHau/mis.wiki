@@ -86,6 +86,40 @@ $ openssl sha256 -verify public.key  -signature sl.log.sig  secret.log
 Verified OK
 
 
+/////////////////////////////////////////////////////////////////////////////////////////////////////
+$ cat openssl_aes_128.sh
+#!/bin/bash
+
+echo -n -e '\x6b\xc1\xbe\xe2\x2e\x40\x9f\x96\xe9\x3d\x7e\x11\x73\x93\x17\x2a' \
+        | openssl enc -v -aes-128-cbc -K 2b7e151628aed2a6abf7158809cf4f3c\
+        -iv 000102030405060708090a0b0c0d0e0f -nopad| od -Ax -tx1
+
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+$ cat openssl_aes_128_de.sh
+#!/bin/bash
+
+#echo -n -e '\x76\x49\xab\xac\x81\x19\xb2\x46\xce\xe9\x8e\x9b\x12\xe9\x19\x7d' \
+#       | openssl enc -d -aes-128-cbc -K 2b7e151628aed2a6abf7158809cf4f3c\
+
+
+
+
+cat eee.bin \
+        | openssl enc -d -aes-128-cbc -K 2b7e151628aed2a6abf7158809cf4f3c\
+        -iv 000102030405060708090a0b0c0d0e0f | od -Ax -tx1 -iv 000102030405060708090a0b0c0d0e0f | od -Ax -tx1
+
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+
+
+
+
+
+
 
 
 
