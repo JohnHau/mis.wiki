@@ -65,9 +65,25 @@ Some other implementation may use other signature data format such as just a con
 
 
 
+$ openssl ecparam -genkey -name secp256r1 -out private.key
+using curve name prime256v1 instead of secp256r1
+
+
+openssl ec -in private.key   -text
+
+
+$ openssl ec -in private.key  -pubout -out  public.key
+read EC key
+writing EC key
 
 
 
+$ openssl sha256 -verify public.key  sl.log.sig  secret.log
+sha256: Can only sign or verify one file.
+
+H374389@CH5OLT23420Z2 ~/temp/ecc_practice
+$ openssl sha256 -verify public.key  -signature sl.log.sig  secret.log
+Verified OK
 
 
 
