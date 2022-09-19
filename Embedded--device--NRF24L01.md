@@ -634,3 +634,4 @@ https://nerdytechy.com/nrf24l01-module-guide-and-pinout/
 
 
 
+
