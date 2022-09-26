@@ -350,6 +350,41 @@ https://docs.tizen.org/platform/tizen-rt/libs-and-env/mbedtls_8h.html
 https://devzone.nordicsemi.com/f/nordic-q-a/73315/how-to-extend-at_client-sample-to-use-mbed-tls-vanilla-backend-supporting-tls-on-thingy-91-with-nrf-connect-sdk-v1-5-0?pifragment-684=2
 
 
+https://e2e.ti.com/support/microcontrollers/arm-based-microcontrollers-group/arm-based-microcontrollers/f/arm-based-microcontrollers-forum/1000784/msp432e401y-arm-mbedtls
+
+
+https://discourse.julialang.org/t/confused-mbedtls-broken-on-github-actions-with-identical-code/44282
+
+https://www.vuxml.org/freebsd/07a1a76c-734b-11e5-ae81-14dae9d210b8.html
+
+https://www.esp32.com/viewtopic.php?f=13&t=19875
+
+https://dev.to/kyorohiro/dev-log-mbedtls-for-dart-17a4
+
+
+https://vulners.com/talos/TALOS-2017-0274
+
+https://community.openvpn.net/openvpn/wiki/Using-mbedtls
+
+https://community.arm.com/support-forums/f/keil-forum/43912/getting-started-with-mbedtls
+
+
+
+https://www.oberberg.net/vulnerability-spotlight-arm-mbedtls-x509-ecdsa-invalid-public-key-code-execution-vulnerability-2/
+
+https://www.cybersecurity-help.cz/vdb/SB2018061157
+
+https://www.embedthis.com/blog/posts/mbedtls-integrated.html
+
+
+
+
+
+
+
+
+
+
 
 
 
