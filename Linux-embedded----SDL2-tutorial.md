@@ -1,11 +1,38 @@
 https://lazyfoo.net/tutorials/SDL/
 https://wiki.libsdl.org/Tutorials
+https://o3xn.wordpress.com/2015/01/04/programming-sdl2-native-functions/
+
+
+
+
+https://www.declarecode.com/code-solutions/c/sdl2-c-programming
+https://resources.infosecinstitute.com/topic/sdl-for-cc-code-in-visual-studio-2013-overview/
+
+https://gamedev.stackexchange.com/questions/56349/how-to-implement-sdl-button-menu-gui-with-callbacks
+
+https://archlinux.org/
+
+https://docs.google.com/document/d/1hh-7eCVNcgCDVGmFOPM1QIOTS4QTwObav-tdLc_H4Nk/edit
+
+
+
 
 https://www.w3schools.blog/sdl2-c-programming
 https://www.sdl-forum.org/Tools/TIMe/HTML/elb/sdl/sdl_t01.htm
 
 https://jan.newmarch.name/Wayland/SDL/
 http://zeus.cs.pacificu.edu/chadd/cs250s19/Lectures/08_SDLIntro.pdf
+
+
+https://www.ibiblio.org/pub/linux/docs/LDP/linuxfocus/English/Archives/lf-2003_05-0288.pdf
+
+
+
+
+
+https://stephenmeier.net/category/tutorial/sdl2/
+
+http://wiki.call-cc.org/eggref/5/sdl2
 
 
 
