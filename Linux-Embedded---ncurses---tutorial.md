@@ -3,9 +3,45 @@ https://en.wikipedia.org/wiki/Ncurses
 https://tldp.org/HOWTO/NCURSES-Programming-HOWTO/
 http://www.faqs.org/docs/Linux-HOWTO/NCURSES-Programming-HOWTO.html
 https://pubs.opengroup.org/onlinepubs/7908799/xcurses/intov.html#tag_001_005_001
+https://www.osnews.com/story/7225/has-unix-programming-changed-in-20-years/
+
+
+
+https://www.gnu.org/software/guile-ncurses/
+
+https://www.mkssoftware.com/docs/man3/curs_addch.3.asp
+
+
+https://jtuto.com/how-to-use-the-ncurses-library-in-a-ros-system-in-c/
+https://www.fayewilliams.com/2014/11/11/debug-ncurses-with-gdb-gdbserver-and-full-input-output/
+http://damienlearnsperl.blogspot.com/2015/03/experimenting-with-ncurses-on-linux-in.html
+
+
+
+
+
+https://tonisagrista.com/blog/2019/learning-ncurses/
+
+https://intellij-support.jetbrains.com/hc/en-us/community/posts/360010022640-Compiling-with-curses-on-macOS
+
+
+
+
 
 
 https://pubs.opengroup.org/onlinepubs/7908799/xcurses/keypad.html
+
+https://docs.oracle.com/cd/E86824_01/html/E54767/wattron-3curses.html
+
+https://reversed.top/2016-04-24/ncurses-for-cpp/
+
+https://www.go4expert.com/forums/ncurses-dev-cpp-t21642/
+
+https://fossies.org/linux/ncurses/c++/cursesf.h
+
+
+
+
 
 
 https://dev.to/tbhaxor/introduction-to-ncurses-part-1-1bk5#:~:text=NCurses%20(3%20Part%20Series)&text=Welcome%20to%20the%20series%20of,in%20a%20terminal%20independent%20manner.
