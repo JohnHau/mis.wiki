@@ -2,6 +2,38 @@ https://en.wikipedia.org/wiki/Ncurses
 
 https://tldp.org/HOWTO/NCURSES-Programming-HOWTO/
 http://www.faqs.org/docs/Linux-HOWTO/NCURSES-Programming-HOWTO.html
+https://pubs.opengroup.org/onlinepubs/7908799/xcurses/intov.html#tag_001_005_001
+
+
+https://pubs.opengroup.org/onlinepubs/7908799/xcurses/keypad.html
+
+
+https://dev.to/tbhaxor/introduction-to-ncurses-part-1-1bk5#:~:text=NCurses%20(3%20Part%20Series)&text=Welcome%20to%20the%20series%20of,in%20a%20terminal%20independent%20manner.
+
+https://tldp.org/HOWTO/NCURSES-Programming-HOWTO/helloworld.html
+
+https://gist.github.com/sebcode/939869
+
+https://docs.python.org/3/library/curses.html
+
+https://www.codeproject.com/Questions/1144186/Map-creating-using-ncurses
+
+
+https://doc.bccnsoft.com/docs/php-docs-7-en/ref.ncurses.html
+https://www.reddit.com/r/cpp/comments/3gxnzi/modern_curses_library_for_c/
+
+https://developer.apple.com/forums/thread/703345
+
+
+https://cpp.libhunt.com/ncurses-snapshots-alternatives
+https://codereview.stackexchange.com/questions/215366/ncurses-snake-game
+
+
+
+
+
+
+
 
 https://github-wiki-see.page/m/JohnHau/mis/wiki/linux-ncurses
 
