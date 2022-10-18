@@ -22,29 +22,111 @@ https://www.appsloveworld.com/cplus/100/372/c-how-does-allegro-or-sdl-create-win
 
 
 
+
+
+
+
+
+https://github.com/topics/sdl
+
+
+
 https://bbs.archlinux.org/viewtopic.php?id=96912
 
 https://gigi.nullneuron.net/gigilabs/playing-a-wav-file-using-sdl2/
+https://www.daniweb.com/tags/c%2B%2B?gclid=CjwKCAjw-rOaBhA9EiwAUkLV4sxuJ5nkUBld_zp_-yEkFKDjKlvjeFxETdsmdTp-tA32vcvPI6azuRoCr9wQAvD_BwE
+
+
+https://a-nikolaev.github.io/cpp-spring-2015/sdl/
+
+https://subscription.packtpub.com/book/game+development/9781849696821/1/ch01lvl1sec08/why-use-sdl
+https://www.sdl-forum.org/Tools/TIMe/HTML/elb/sdl/sdl_t03.htm
+https://fsunuc.physics.fsu.edu/git/gwm17/imgui/commit/22e099366f0e4c0ec4351ceac3abbceb9252f806
+https://www.neurobs.com/pres_docs/html/06_introduction_to_programming/02_chapter_2_-_sdlpcl_basics.htm
+
+https://people.freedesktop.org/~idr/OpenGL_tutorials/01-SDL-intro.html
+https://docbox.etsi.org/mts/mts/10-promotionalmaterial/mbs-20111118/languages/sdl/sdl_example.htm
+
+
+
+
+
+https://www.conceptdraw.com/How-To-Guide/sdl
+https://members.loria.fr/PGaudry/static/Methodo/animating-sprites.html
+http://main.lv/writeup/web_assembly_sdl_example.md
+
+
+
+http://www.richelbilderbeek.nl/CppSdlExample4.htm
+
+
+
+https://www-ccs.cs.umass.edu/spring/internal/sch_sim_sdl_example.html
+https://tgui.eu/examples/0.10/backend-sdl-renderer/
+
+
+
+https://bbs.archlinux.org/viewtopic.php?id=280039
+https://en.wikibooks.org/wiki/X_Window_Programming/SDL
+https://www.csoonline.com/article/2623788/keep-costly-software-bugs-at-bay-with-sdl.html
+
+https://www.folkstalk.com/2022/09/sdl-with-code-examples.html
+
+
+
+https://github.com/libsdl-org/SDL
+
+
 
 
 
 
 
 https://how-to.fandom.com/wiki/How_to_setup_a_Simple_Direct_Media_Layer(SDL)_build_environment
+https://www.gnu.org/software/guile-sdl/
+
 
 https://www.codeproject.com/Articles/39178/Introduction-to-SDL
+https://wiki.libsdl.org/
+https://wiki.libsdl.org/MigrationGuide
 
+https://ftp.icm.edu.pl/packages/fpc/contrib/decal-guide.pdf
+
+
+
+https://www.gamedev.net/tutorials/programming/general-and-gameplay-programming/sdl--fonts-r1953/
+
+http://www.fifi.org/doc/libsdl1.2-dev/docs/html/guide.html
+
+
+
+https://gigi.nullneuron.net/gigilabs/how-to-set-up-sdl2-on-linux/
 
 
 
 https://news.ycombinator.com/item?id=11235871
 https://edd.ca.gov/en/Disability/SDI_Online
+https://www.sdl-forum.org/SDL/Overview_of_SDL.pdf
+https://documentation.help/SDL/guide.html
+
+https://help.spatialdatalogic.com/hc/en-us/categories/360002680232-Guides
+
+
 
 
 https://tgui.eu/tutorials/0.9/sdl-backend/
 https://github.com/libSDL2pp/libSDL2pp
+https://www.linuxquestions.org/questions/slackware-14/opengl-and-sdl-programming-with-slackware-210728/
+
 
 https://github.com/aminosbh/sdl2-samples-and-projects
+http://sdl-coding.blogspot.com/
+
+
+
+http://sdl-coding.blogspot.com/
+
+
 
 https://subscription.packtpub.com/book/game-development/9781849696821/1/ch01lvl1sec12/the-game-class
 https://cplusplus.com/forum/beginner/263149/
