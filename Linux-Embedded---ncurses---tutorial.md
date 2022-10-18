@@ -5,6 +5,31 @@ http://www.faqs.org/docs/Linux-HOWTO/NCURSES-Programming-HOWTO.html
 https://pubs.opengroup.org/onlinepubs/7908799/xcurses/intov.html#tag_001_005_001
 https://www.osnews.com/story/7225/has-unix-programming-changed-in-20-years/
 
+https://docs.freebsd.org/doc/4.0-RELEASE/usr/share/doc/ncurses/ncurses-intro.html
+http://www.cems.uwe.ac.uk/~irjohnso/courses/coursenotes/ufs001/NCURSES-Programming-HOWTO.pdf
+
+
+https://www.ibiblio.org/pub/Linux/docs/linux-doc-project/linuxfocus/English/Archives/lf-2002_03-0233.pdf
+
+https://www.codeproject.com/Questions/5301270/What-is-going-on-with-ncurses-and-my-linux-termina
+
+https://forums.linuxmint.com/viewtopic.php?t=90884
+
+https://en.wikipedia.org/wiki/Curses_(programming_library)
+
+https://www.phpernote.com/php%E6%89%8B%E5%86%8C/imagesnew/software/php/zh/ref.ncurses.html
+
+https://profs.info.uaic.ro/~busaco/teach/courses/net/docs/NCURSES.html
+
+http://davis.lbl.gov/Manuals/PYTHON/library/curses.html
+
+https://www.adoclib.com/blog/ncurses-wmove-pad.html
+
+https://www.viget.com/articles/game-programming-in-c-with-the-ncurses-library/
+
+
+
+
 
 
 https://www.gnu.org/software/guile-ncurses/
