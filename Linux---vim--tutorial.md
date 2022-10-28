@@ -13,6 +13,12 @@ https://www.freebsd.org/cgi/man.cgi?query=vim&sektion=1&format=html
 https://www.alibabacloud.com/help/en/elastic-compute-service/latest/use-the-vim-editor
 https://medium.com/geekculture/common-vim-commands-and-operations-that-i-want-to-share-3b7fbc3d7ee9
 
+https://www.iditect.com/guide/linux/linux-vim-operations.html
+
+https://blog.birost.com/a?ID=01150-26aa6fbf-9f9d-42d5-af70-4acd95c78e2d
+
+
+
 https://www.fprintf.net/vimCheatSheet.html
 
 https://www.loginradius.com/blog/engineering/vim-getting-started/
