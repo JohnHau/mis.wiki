@@ -3,6 +3,25 @@ https://developer.arm.com/documentation/ddi0439/b/CHDDIGAC
 https://developer.arm.com/documentation/dui0497/a/the-cortex-m0-instruction-set
 https://circuitcellar.com/research-design-hub/programming-the-cortex-m4-in-assembly/
 https://svenssonjoel.github.io/pages-2021/cortex-m-assembler-0/index.html
+https://electrovolt.ir/wp-content/uploads/2017/07/Freescale_ARM_Cortex_M_Embedded_ElectroVolt.ir_.pdf
+
+https://dmitry.gr/?r=05.Projects&proj=08.%20uM0
+
+https://embedds.com/arm-cortex-m0-tutorial-first-project-with-lpc810/
+
+
+https://smist08.wordpress.com/2021/04/16/assembly-language-on-the-raspberry-pi-pico/
+
+https://gcc.gnu.org/onlinedocs/gcc/ARM-Options.html
+
+http://www.lucadavidian.com/2017/08/12/hello-world/
+
+https://learn.saylor.org/mod/book/tool/print/index.php?id=27055
+
+
+https://vivonomicon.com/2018/04/02/bare-metal-stm32-programming-part-1-hello-arm/
+
+
 
 http://www.armcontroller.in/arm-an-introduction
 http://labelectronica.weebly.com/uploads/8/1/9/2/8192835/the_cortex_m_series.pdf
@@ -61,8 +80,44 @@ https://www.renesas.com/us/en/document/mah/idt-arm-cortex-m0-user-guide
 
 http://www.emcu.it/STM32F7/STM32F7xx.html
 
+http://centaur.sch.bme.hu/~holcsik_t/sem/The%20Definitive%20Guide%20to%20the%20ARM%20Cortex-M3.pdf
 
 
+https://hackaday.com/2022/10/11/arm-programming-by-example/
+https://ioprog.com/2015/10/05/minimal-blinky-in-arm-cortex-m0-assembler/
+https://stackoverflow.com/questions/63231207/arm-asembly-help-for-cortexm
+https://electronics.stackexchange.com/questions/134575/assembler-coding-for-arm-cortex-m0-and-m3-is-it-possible-practical
+https://www.sciencedirect.com/topics/engineering/m0-processor
+
+https://mecrisp-stellaris-folkdoc.sourceforge.io/projects/blink-f0disco-gdbtui/README.html
+https://www.cs.uregina.ca/Links/class-info/301/ARM/lecture.html
+
+https://www.st.com/resource/en/programming_manual/pm0223-cortexm0-programming-manual-for-stm32l0-stm32g0-stm32wl-and-stm32wb-series-stmicroelectronics.pdf
+
+https://sites.google.com/site/hubmartin/arm/arm-cortex-bare-metal-assembly/stm32f0-cortex-m0-bare-metal-assembly
+
+https://www.infineon.com/dgdl/Infineon-AN89610_PSoC_Arm_Cortex_Code_Optimization-ApplicationNotes-v07_00-EN.pdf?fileId=8ac78c8c7cdc391c017d0727614c4be9
+
+http://www.ethernut.de/en/documents/arm-inline-asm.html
+
+http://www.ganssle.com/books/books4.htm
+
+https://cseweb.ucsd.edu/classes/wi14/cse30-c/lectures/PI_WI_14_CSE30_lecture_8_post.pdf
+
+https://community.silabs.com/s/article/how-to-read-the-link-register-lr-for-an-arm-cortex-m-series-device?language=en_US
+
+https://wwwfiles.iar.com/arm/webic/doc/EWARM_AssemblerReference.ENU.pdf
+
+https://homepages.uni-regensburg.de/~erc24492/PDFs/ARM_Cortex_M0/The_Definitive_Guide_to_ARM_CortexM0_M0+.pdf
+
+
+https://mcuoneclipse.com/2016/08/28/arm-cortex-m-interrupts-and-freertos-part-3/
+
+https://thomasdenney.co.uk/blog/2019/7/3/jit-compilation-on-an-arm-cortex-m0/
+
+http://arantxa.ii.uam.es/~gdrivera/sed/docs/ARMBook.pdf
+https://archive.fosdem.org/2018/schedule/event/multitasking_on_cortexm/attachments/slides/2602/export/events/attachments/multitasking_on_cortexm/slides/2602/Slides.pdf
+http://www.ulisp.com/show?2XZH
 
 
 
