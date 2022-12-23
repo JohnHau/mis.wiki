@@ -6,6 +6,7 @@ https://www.ncc.gov.tw/chinese/files/19123/5138_42448_191231_33.pdf
 https://www.airah.org.au/Content_Files/Divisionmeetingpresentations/QLD/PPQLD_11-07-2012-EK.pdf
 https://bacnet.sourceforge.net/
 https://www.measurlogic.com/wp-content/uploads/2020/03/RS-485-Cabling-Requirements-Modbus-RTU-and-BACnet-MSTP_R20A.pdf
+https://kargs.net/BACnet/BACnet_IP_Details.pdf
 
 https://www.aboveair.com/wp-content/uploads/2019/09/AAT-Bacnet-MSTP-Card-Addressing-BIOS-4.9-and-Earlier.pdf
 
