@@ -16,6 +16,8 @@ https://www.homemade-circuits.com/3v-5v-from-9v-using-diodes/
 
 https://next-hack.com/index.php/2017/09/15/how-to-interface-a-5v-output-to-a-3-3v-input/
 https://www.gadgetronicx.com/logic-level-converter-5v-3-3v/
+https://www.gadgetronicx.com/multiple-voltage-power-supply-circuit/
+
 
 
 
