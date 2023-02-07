@@ -150,6 +150,38 @@ https://nitratine.net/blog/post/python-gcm-encryption-tutorial/
 
 https://docs.aws.amazon.com/encryption-sdk/latest/developer-guide/supported-algorithms.html
 
+https://www.instructables.com/Using-TLS-V12-on-ESP8266/
+https://www.freertos.org/mqtt/server-authentication-mqtt-example.html
+https://dzone.com/articles/secure-tls-communication-with-mqtt-mbedtls-and-lwip-part-1
+https://github-wiki-see.page/m/JohnHau/mis/wiki/Linux-Embedded-----mbedtls
+
+https://www.programmersought.com/article/83051432999/
+https://wiki.archlinux.org/title/Mbed_TLS
+https://cabulous.medium.com/tls-1-2-andtls-1-3-handshake-walkthrough-4cfd0a798164
+https://developer.arm.com/documentation/ka004819/1-0
+
+https://www.ncbi.nlm.nih.gov/IEB/ToolBox/CPP_DOC/doxyhtml/md_8h.html
+
+https://vuldb.com/?id.113193
+
+https://modules.vlang.io/crypto.hmac.html
+
+https://packagehub.suse.com/packages/mbedtls/2_8_0-bp150_2_3/
+
+https://stackoverflow.com/questions/29142980/extreme-difference-in-time-between-aes-cbc-hmac-and-aes-gcm
+
+https://crypto.stackexchange.com/questions/50397/how-does-the-tls-cipher-suite-dhe-rsa-aes128-ccm8-work-without-hashing-algorithm
+
+https://eprint.iacr.org/2018/349.pdf
+
+https://www.tenable.com/plugins/nessus/109289
+
+https://en.wikipedia.org/wiki/Mbed_TLS
+https://cocoapods.org/pods/mbedTLS
+
+https://everything.curl.dev/build/tls
+https://blog.csdn.net/JackSparrow_sjl/article/details/118636989
+
 
 
 https://crypto.stackexchange.com/questions/17999/aes256-gcm-can-someone-explain-how-to-use-it-securely-ruby
