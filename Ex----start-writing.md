@@ -296,6 +296,29 @@ https://nationalcentreforwriting.org.uk/article/writing-a-short-story-where-do-y
 
 https://insights.bookbub.com/start-novel-bang-hook-readers/
 
+https://www.writerscookbook.com/writing-tips-for-beginners/
+
+https://writersrelief.com/2014/09/11/start-writers-group-set-success/
+
+https://wmich.edu/writing/punctuation/colon
+
+https://www.gov.uk/write-business-plan
+
+https://www.liveabout.com/how-to-start-freelance-writing-1360255
+
+https://www.healthwriterhub.com/gathering-requirements-before-you-start-writing-2/
+
+https://writershelpingwriters.net/2014/03/james-scott-bell-write-middle-method/
+https://questoraclecommunity.org/learn/blogs/start-writing-choosing-a-topic-audience-and-venue/
+
+https://fellow.app/blog/meetings/meeting-minutes-example-and-best-practices/
+
+https://uxdesign.cc/just-write-why-product-designers-should-write-and-how-to-get-started-672cb3294d6d
+
+https://www.themuse.com/advice/8-ways-to-stop-thinking-about-journaling-and-actually-start-journaling
+
+https://www.teacherph.com/12-recommendations-on-how-to-start-writing-a-thesis/
+
 
 
 
