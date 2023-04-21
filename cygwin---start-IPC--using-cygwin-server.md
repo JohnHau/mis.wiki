@@ -5,6 +5,12 @@ https://cygwin.com/cygwin-ug-net/using-cygserver.html
 
 run as administrator to configure cygwin server
 
+How to start Cygserver
+Before you run Cygserver for the first time, you should run the /usr/bin/cygserver-config script once. It creates the default configuration file and, upon request, installs Cygserver as service. The script only performs a default install, with no further options given to Cygserver when running as service. Due to the wide configurability by changing the configuration file, that's typically not necessary.
+
+You should always run Cygserver as a service under LocalSystem account. This is the way it is installed for you by the /usr/bin/cygserver-config script.
+
+
 [Error "Function not implemented" in semget using cygwin](https://stackoverflow.com/questions/68198857/error-function-not-implemented-in-semget-using-cygwin)
 
 
