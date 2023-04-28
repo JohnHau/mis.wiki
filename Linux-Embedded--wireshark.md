@@ -2,7 +2,7 @@ https://www.varonis.com/blog/how-to-use-wireshark
 
 https://www.wireshark.org/docs/wsug_html_chunked/ChapterIntroduction.html
 https://www.wireshark.org/download/docs/Wireshark%20User%27s%20Guide.pdf
-
+https://wiki.wireshark.org/CaptureSetup/Loopback
 https://www.javatpoint.com/wireshark
 
 https://www.lifewire.com/wireshark-tutorial-4143298
