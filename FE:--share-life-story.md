@@ -1,5 +1,14 @@
 https://www.shareyourlifestory.com.au/
 
+
+https://www.invajy.com/motivational-and-inspirational-short-stories-about-life/
+
+https://www.invajy.com/motivational-short-story/
+https://alltimeshortstories.com/short-stories-about-life/
+
+https://wealthygorilla.com/10-most-inspirational-short-stories/
+
+
 https://www.storii.com/blog/5-tips-for-sharing-your-life-story
 https://www.storii.com/blog/5-tips-for-sharing-your-life-story
 https://www.hcf.com.au/health-agenda/body-mind/mental-health/share-life-story-record-write-memoir
