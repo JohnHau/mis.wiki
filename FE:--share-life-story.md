@@ -5,8 +5,20 @@ https://www.invajy.com/motivational-and-inspirational-short-stories-about-life/
 
 https://www.invajy.com/motivational-short-story/
 https://alltimeshortstories.com/short-stories-about-life/
+http://www.storyofthislife.com/
+https://www.linkedin.com/pulse/10-motivational-stories-push-you-forward-life-md-sohaib-uddin
+
+https://www.marcandangel.com/2013/05/21/4-short-stories-change-the-way-you-think/
+
+https://lifehappens.org/real-life-stories/
+
+
+
+https://www.rd.com/real-life-stories/
+
 
 https://wealthygorilla.com/10-most-inspirational-short-stories/
+https://www.whatsdannydoing.com/blog/short-inspirational-stories-with-a-moral
 
 
 https://www.storii.com/blog/5-tips-for-sharing-your-life-story
