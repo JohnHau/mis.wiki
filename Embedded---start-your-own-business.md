@@ -337,5 +337,46 @@ https://www.gobankingrates.com/money/business/best-small-business-ideas/
 
 
 https://www.careeraddict.com/product-ideas
+https://www.allbusiness.com/the-3-basic-ways-to-get-into-your-own-business-11511083-1.html
+
+https://www.crowdspring.com/blog/small-business-ideas/
+
+https://www.amway.com/en_US/start-a-business
+https://www.theblogstarter.com/
+
+https://business.pinterest.com/
+https://www.[nvsilverflume.gov](https://www.nvsilverflume.gov/)/
+
+https://www.yourcompanyformations.co.uk/
+https://www.acc.co.nz/for-business/understanding-levies-if-you-work-or-own-a-business/
+
+https://dos.myflorida.com/sunbiz/start-business/
+
+https://www.weebly.com/?lang=en
+
+https://www.sharetribe.com/
 
 
+https://www.shopify.com/blog/start-online-store
+https://www.forbes.com/advisor/business/how-to-start-an-online-store/
+
+https://www.wix.com/blog/ecommerce/2019/10/how-to-start-an-online-store
+https://squareup.com/us/en/the-bottom-line/selling-anywhere/how-to-start-an-online-store
+
+https://www.godaddy.com/garage/how-to-start-an-online-store/
+
+https://www.wpbeginner.com/wp-tutorials/how-to-start-an-online-store/
+https://ecommerce-platforms.com/articles/start-online-store
+https://startups.co.uk/websites/ecommerce/create-online-shop/
+
+https://blog.boldcommerce.com/how-to-start-an-online-store
+
+
+
+
+
+
+
+
+
+https://www.startuploans.co.uk/
