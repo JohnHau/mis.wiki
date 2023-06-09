@@ -6,6 +6,10 @@ https://www.towergarden.com/tg
 
 https://www.wionews.com/web-stories/entertainment/lifestyle/top-12-indoor-plants-snake-plant-money-plant-the-lucky-bamboo-plant-aloe-vera-peace-lily-ferns--1686139164959
 
+https://home.howstuffworks.com/how-to-care-for-house-plants.htm
+https://www.itsmeladyg.com/houseplant-care-101-simple-tips-for-treating-sick-indoor-plants/
+
+
 
 https://www.plants.com/
 
