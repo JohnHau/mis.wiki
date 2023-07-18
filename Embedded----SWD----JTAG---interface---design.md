@@ -1,3 +1,6 @@
+https://developer.arm.com/documentation/101453/0100/CoreSight-Technology/Connectors
+
+
 https://www.aliexpress.com/item/2251801512275663.html?gatewayAdapt=4itemAdapt
 
 
