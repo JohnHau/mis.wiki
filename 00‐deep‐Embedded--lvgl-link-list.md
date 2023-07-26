@@ -91,6 +91,7 @@ void _lv_ll_init(lv_ll_t* ll_p, uint32_t node_size)
  *@return pointer to the new head
  */
 void * _lv_ll_ins_head(lv_ll_t* ll_p)
+
 {
 	lv_ll_node_t * n_new;
 	n_new = malloc(ll_p->n_size + LL_NODE_META_SIZE);
@@ -216,9 +217,42 @@ int main(int argc,char* argv[])
 	lv_ll_t _lv_disp_ll;
 
 	_lv_ll_init(&_lv_disp_ll,sizeof(lv_disp_t));
-	lv_disp_t*disp = _lv_ll_ins_head(&_lv_disp_ll);
+
+	lv_disp_t*disp; 
+	disp = _lv_ll_ins_head(&_lv_disp_ll);
+
+	disp->last_activity_time = 23;
+
+	disp = _lv_ll_ins_head(&_lv_disp_ll);
+
+	disp->last_activity_time = 24;
+
+#if 0
+	lv_disp_t *i = _lv_ll_get_head(&_lv_disp_ll);
+
+	if(i != NULL)
+	{
+		printf("last_activity_time is %d\n",i->last_activity_time);
+	}
+	else
+	{
+		printf("i is NULL\n");
+	}
+#endif
 
 
+
+
+#if 1
+	lv_disp_t *i;
+	//_LV_LL_READ(_lv_disp_ll,i)
+	_LV_LL_READ_BACK(_lv_disp_ll,i)
+	{
+		uint32_t m = i->last_activity_time;
+		printf("m is %d\n",m);
+
+	}
+#endif
 
 
 	//printf("it is %d\n",LL_NODE_META_SIZE);
