@@ -16,6 +16,31 @@ typedef struct{
 #define LL_PREV_P_OFFSET(ll_p)  (ll_p->n_size)
 #define LL_NEXT_P_OFFSET(ll_p)  (ll_p->n_size + sizeof(lv_ll_node_t*))
 
+typedef struct _lv_task_t
+{
+
+	uint32_t period;
+	uint32_t last_run;
+	void* user_data;
+	int32_t repeat_count;
+}lv_task_t;
+
+#define LV_INV_BUF_SIZE 32
+typedef struct _disp_t
+{
+	uint8_t inv_area_joined[LV_INV_BUF_SIZE];
+	uint32_t last_activity_time;
+}lv_disp_t;
+
+
+
+#define LV_ITERATE_ROOTS(f) \
+f(lv_ll_t, _lv_task_ll)     \
+f(lv_ll_t, _lv_disp_ll)
+
+
+#define LV_DEFINE_ROOT(root_type,root_name)  root_type root_name;
+#define LV_ROOTS LV_ITERATE_ROOTS(LV_DEFINE_ROOT)
 
 
 static void node_set_prev(lv_ll_t* ll_p, lv_ll_node_t* act, lv_ll_node_t*prev)
@@ -43,7 +68,11 @@ static void node_set_next(lv_ll_t* ll_p, lv_ll_node_t* act, lv_ll_node_t*next)
 
 
 
-
+/*
+ *Initialize linked list
+ *@param ll_dsc pointer to ll_dsc variable
+ *@param node_size the size of 1 node in bytes
+ */
 void _lv_ll_init(lv_ll_t* ll_p, uint32_t node_size)
 {
 	ll_p->head = NULL;
@@ -52,10 +81,15 @@ void _lv_ll_init(lv_ll_t* ll_p, uint32_t node_size)
 	//round the size up to 8
 	node_size = (node_size + 7) & (~0x07);
 	ll_p->n_size = node_size;
-
 }
 
 
+
+/*
+ *Add a new head to a linked list
+ *@param ll_p pointer to linked list 
+ *@return pointer to the new head
+ */
 void * _lv_ll_ins_head(lv_ll_t* ll_p)
 {
 	lv_ll_node_t * n_new;
@@ -80,9 +114,116 @@ void * _lv_ll_ins_head(lv_ll_t* ll_p)
 	return n_new;
 }
 
+
+/*
+ *Return with head node of the linked list
+ *@param ll_p pointer to the linked list
+ *@return pointer to the head of 'll_p'
+ */
+void * _lv_ll_get_head(const lv_ll_t* ll_p)
+{
+	void * head = NULL;
+
+	if(ll_p != NULL)
+	{
+		head = ll_p->head;
+	}
+
+	return head;
+}
+
+
+
+/*
+ *Return with tail node of the linked list
+ *@param ll_p pointer to linked list
+ *@return pointer to the head of 'll_p'
+ */ 
+void * _lv_ll_get_tail(const lv_ll_t* ll_p)
+{
+	void * tail = NULL;
+	if(ll_p != NULL)
+	{
+		tail = ll_p->tail;
+	}
+
+	return tail;
+}
+
+
+
+/*
+ *Return with the pointer of the next node after 'n_act'
+ *@param ll_p pointer to linked list
+ *@param n_act pointer a node
+ *@return pointer to the next node
+ */
+void * _lv_ll_get_next(const lv_ll_t* ll_p, const void* n_act)
+{
+	if(ll_p == NULL) return NULL;
+/*
+ *Pointer to the next node is stored in the end of this node.
+ *Go there and return the address found there
+ */
+ 
+	const lv_ll_node_t * n_act_d = n_act;
+	n_act_d += LL_NEXT_P_OFFSET(ll_p);
+	return *((lv_ll_node_t**)n_act_d);
+
+
+}
+
+
+
+/*
+ *Return with the pointer of the previous node after 'n_act'
+ *@param ll_p pointer to linked list
+ *@param n_act pointer a node
+ *@return pointer to the previous node
+ */
+void * _lv_ll_get_prev(const lv_ll_t* ll_p, const void* n_act)
+{
+	if(ll_p == NULL) return NULL;
+/*
+ *Pointer to the prev. node is stored in the end of this node.
+ *Go there and return the address found there
+ */
+ 
+	const lv_ll_node_t * n_act_d = n_act;
+	n_act_d += LL_PREV_P_OFFSET(ll_p);
+	return *((lv_ll_node_t**)n_act_d);
+
+
+}
+
+#define _LV_LL_READ(list,i)   for(i = _lv_ll_get_head(&list);i != NULL;i = _lv_ll_get_next(&list,i))
+#define _LV_LL_READ_BACK(list,i)   for(i = _lv_ll_get_tail(&list);i != NULL;i = _lv_ll_get_prev(&list,i))
+
+
+
+
+
+
+
+
+
+
+
+
 int main(int argc,char* argv[])
 {
+
+	lv_ll_t _lv_disp_ll;
+
+	_lv_ll_init(&_lv_disp_ll,sizeof(lv_disp_t));
+	lv_disp_t*disp = _lv_ll_ins_head(&_lv_disp_ll);
+
+
+
+
 	//printf("it is %d\n",LL_NODE_META_SIZE);
-	printf("it is %d\n",sizeof(uint8_t*));
+
+	//printf("it is %d\n",sizeof(uint8_t*));
+
 	return 0;
 }
